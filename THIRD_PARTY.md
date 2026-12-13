@@ -1,4 +1,4 @@
-# Biblioteki i dekodery FMDX Studio 0.5.9
+# Biblioteki i dekodery FMDX Studio 0.5.10
 
 W paczkach dla Windows pliki licencyjne znajdują się w folderze `licenses`. Program korzysta z wymienialnych bibliotek Tolk, NVDA Controller Client i libspecbleach. Można je zastąpić wersjami zgodnymi z ich interfejsami i architekturą programu. Dozwolone są modyfikacje tych bibliotek i analiza działania programu w celu debugowania takich modyfikacji zgodnie z odpowiednimi licencjami LGPL.
 
@@ -16,7 +16,7 @@ W paczkach dla Windows pliki licencyjne znajdują się w folderze `licenses`. Pr
 
 ## Dekodery lokalnego DRM
 
-[Pobierz źródła dekoderów DRM dla wydania 0.5.9](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.9/FMDXStudio-0.5.9-DRM-decoders-source.zip). Ten bezpłatny zestaw obejmuje źródła odtwarzające trzy pliki z folderu `drm`, poprawki, zależności i skrypty budowy dla x64 i x86.
+Wersja 0.5.10 używa tych samych trzech plików dekodera co wersja 0.5.9. [Pobierz źródła dekoderów DRM dla wydania 0.5.9](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.9/FMDXStudio-0.5.9-DRM-decoders-source.zip). Ten bezpłatny zestaw obejmuje źródła odtwarzające trzy pliki z folderu `drm`, poprawki, zależności i skrypty budowy dla x64 i x86.
 
 - `KiwiDrm.exe` wykorzystuje [Dream 2.3](https://github.com/Drm-tools/dream/tree/2.3), GPL w wersji 2 lub nowszej. Zmiany z 21–27 listopada 2026 obejmują wejście I/Q, wyjście ramek DRM, Journaline, synchronizację i odzyskiwanie uszkodzonych danych. Pliki `licenses/Dream-authors.txt` i `licenses/Dream-GPL-2.txt`.
 - [FFTW 3.3.5](https://www.fftw.org/), GPL w wersji 2 lub nowszej. Pliki `licenses/FFTW-copyright.txt` i `licenses/FFTW-GPL-2.txt`.

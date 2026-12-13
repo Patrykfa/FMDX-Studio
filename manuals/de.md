@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.9. Benutzerhandbuch
+# FMDX Studio 0.5.10. Benutzerhandbuch
 
 Mit FMDX Studio können Sie FM-DX- und KiwiSDR-Empfänger über das Internet nutzen und per Tastatur bedienen. Das Programm läuft unter Windows 10 und 11. Für 64-Bit-Windows können Sie die x64-Ausgabe verwenden, für 32-Bit-Windows wählen Sie x86. Entpacken Sie das gesamte Archiv und starten Sie FMDXStudio.exe.
 
@@ -89,6 +89,8 @@ Die Verzeichnisauswahl **RX-TX — alle Länder** zeigt alle auf der RX-TX-Karte
 Der Filter für **20,25 kHz I/Q** zeigt die von Kiwi als „20 kHz“ gekennzeichneten Geräte. Mit **Nur Empfänger mit API-Zugang** beschränken Sie die Liste auf gemeldete Kanäle für Anwendungen. Beide Filter lassen sich mit freien Kanälen und der Ortssuche kombinieren. **Nur Empfänger ohne Zeitlimit** im weltweiten Verzeichnis berücksichtigt sowohl das Inaktivitätslimit als auch die tägliche Hörzeit je IP-Adresse. Einträge ohne Angaben oder mit unbestimmter Einschränkung werden ausgeblendet. Gesperrte Frequenzbereiche allein sind kein Zeitlimit. Studio speichert alle Filter.
 
 RX-TX liefert die Standorte aus seinem eigenen Verzeichnis. Eine leere Liste bedeutet, dass Land und Suchbegriff keinen Treffer ergeben. Erst bei **Verbinden** prüft Studio den ausgewählten KiwiSDR oder kompatiblen Web-888. **status=private** bedeutet, dass der Betreiber den Eintrag im offiziellen Verzeichnis abgeschaltet hat. Studio fordert trotzdem einen Audiokanal an. Der Empfänger kann ein Kennwort verlangen, belegt sein oder die Hörzeit begrenzen. **Aktualisieren** lädt das Verzeichnis neu.
+
+Mit einem Minuszeichen am Anfang des Suchbegriffs schließen Sie passende Einträge aus. Geben Sie etwa `-proxy.kiwisdr.com` ein, wenn Empfänger hinter diesem Proxy nicht antworten. Die übrigen Filter bleiben wirksam.
 
 ### 3.3. Spalten und Sortierung
 
@@ -224,6 +226,8 @@ Für den Versuchsbetrieb KCBS / EVS ist ein zusätzlicher Decoder erforderlich, 
 
 ### 6.2. DRM-Dienste und Journaline
 
+Mit **Strg+1**, **Strg+2**, **Strg+3** und **Strg+4** wählen Sie im Empfänger und im Dienstfenster den entsprechenden Dienstplatz. Das gilt für beide Decoder. Bei einem einzigen Dienst, einem leeren Platz oder dem bereits gewählten Dienst ändert sich nichts. Bei einem Wechsel kehrt Journaline zur Startseite zurück.
+
 Nach **D** (Server-DRM) oder **Umschalt+D** (lokales DRM) öffnet **X** das Fenster **DRM-Dienste und Daten**. Es ist auch über die Schaltfläche im Empfänger oder das Ansichtsmenü erreichbar. Vier Optionsfelder entsprechen den Dienstplätzen im Multiplex. Angesagt werden Nummer, ausgestrahlter Name, Kennung und Art des Dienstes. Pfeiltasten oder Leertaste wählen den Dienst im Decoder. Bis alle Namen und Parameter eintreffen, können mehrere Signalisierungszyklen vergehen.
 
 Im Feld **Multiplex- und Dienstparameter** können Sie die zuletzt empfangene Konfiguration lesen und kopieren. Leseposition und Auswahl bleiben beim Aktualisieren erhalten. Der lokale Decoder zeigt AAC-Objekttyp, Kern- und Ausgangsabtastrate, Framelänge, SBR und Stereocodierung an. Bei xHE-AAC liest er auch Rauschfüllung und Werkzeuge zur Bandbreitenerweiterung aus der Konfiguration. Im Serverbetrieb hängen die Angaben vom Kiwi-Bericht ab.
@@ -310,6 +314,12 @@ Wechseln Sie mit Tab in die Liste der KiwiSDR-Server. Wählen Sie mit den Pfeilt
 
 Adressen ohne Präfix verwenden bei Strg+U und in den Favoriten HTTP. Sie können http:// oder https:// ausdrücklich angeben. Meldet die automatische Erkennung **ext_api=0**, bietet Studio die Website des Empfängers an. Eingabe auf **Im Browser öffnen** öffnet sie, Esc führt zur Adresse zurück. Im lokalen Netz des Empfängers können Sie **In Studio verbinden** wählen, sofern der Betreiber lokale Anwendungen zulässt. Antwortet ein Gateway, weist aber den Audiostream zurück, erscheint der HTTP-Statuscode mit der Möglichkeit, die eingegebene Adresse im Browser zu öffnen.
 
+Drücken Sie im **KiwiSDR-Warteraum** auf **Einreihen** die **Eingabetaste**. Mit **Tab** gelangen Sie zum **Warteschlangenstatus** und können Ihren Platz prüfen. Die Wiedergabe startet automatisch, sobald der Server einen Kanal zuweist. **Warteschlange verlassen** lässt den Warteraum geöffnet. **Esc** führt zur Empfängerliste zurück.
+
+Der Zeitfilter betrifft die Hördauer. Sie können zusätzlich nach freien Kanälen und API-Zugriff filtern. Der Server kann die Zahl der Kanäle für Anwendungen auch nach Wiedergabebeginn prüfen und `too_busy` senden. Antworten mehrere Adressen unter `proxy.kiwisdr.com` nicht, versuchen Sie eine andere Domain.
+
+Studio erkennt einige Kiwi-Gateways mit abweichendem Audiopfad automatisch. Für Radiorubka geben Sie unter **Strg+U** die Adresse `https://sdr.radiorubka.org` ein. Abstimmung und Betriebsart wählen Sie wie gewohnt. Server-DRM hängt vom Empfänger ab.
+
 ### 8.2. Abstimmung bei FM-DX gesperrt
 
 **Nur Administratoren** am Empfängernamen bedeutet, dass ein Administrator die gemeinsamen Einstellungen ändern kann. Andere Sperren erfordern ein Abstimmkennwort. Eine für Ihre Sitzung geltende Sperre meldet Studio nach etwa 2,5 s. Sie können weiter zuhören, RDS lesen, die lokale Lautstärke ändern und aufnehmen. Auch bei abgeschalteten gewöhnlichen Ansagen hören Sie, wenn der Betreiber die Steuerung wieder freigibt.
@@ -351,7 +361,7 @@ Probieren Sie nach dem Verbinden **F3**, dann **F2** für automatische Ansagen. 
 
 - **FM-DX** — A für Antenne, S für Mono oder automatisches Stereo, N für Rauschunterdrückung, Strg+I für das Logbuch.
 - **KiwiSDR** — A für AM, S für SAM, L für LSB, U für USB, Umschalt+N für AM-Rauschunterdrückung.
-- **DRM** — D für Server, Umschalt+D für lokalen Empfang, X für Dienste, Umschalt+R für I/Q-Aufnahme.
+- **DRM** — D für Server, Umschalt+D für lokalen Empfang, X für Dienste, Strg+1 bis Strg+4 zur Dienstauswahl, Umschalt+R für I/Q-Aufnahme.
 
 ## Mitwirkende
 

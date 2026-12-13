@@ -1,5 +1,13 @@
 # Historia zmian FMDX Studio
 
+## 0.5.10
+
+- Wyszukiwanie w katalogu KiwiSDR pozwala wykluczyć wpisy. Tekst `-proxy.kiwisdr.com` pomija odbiorniki korzystające z tego pośrednika i zachowuje pozostałe filtry.
+- Ctrl+1 do Ctrl+4 wybierają usługę DRM bez otwierania okna usług. Skróty działają też w tym oknie. Przy jednej usłudze lub pustej pozycji nic się nie zmienia.
+- Gdy KiwiSDR oferuje poczekalnię, Enter dołącza do kolejki. Możesz sprawdzić swoje miejsce, opuścić kolejkę i wrócić do listy przez Esc. Po przydzieleniu kanału odsłuch zaczyna się automatycznie.
+- Studio obsługuje alternatywną ścieżkę audio w bramach takich jak Radiorubka. Adres https://sdr.radiorubka.org można wpisać przez Ctrl+U. Program nadal używa WinHTTP i własnego toru audio.
+- Studio podtrzymuje połączenia KiwiSDR niezależnie od pracy wyjścia audio. Komunikat o przerwaniu odsłuchu przez serwer odróżnia ten przypadek od braku miejsca przy łączeniu.
+
 ## 0.5.9
 
 - Pomoc pod F1 ma dziewięć rozdziałów w sześciu językach. W tekście instrukcji można przejść do rozdziału cyfrą od 1 do 9. W paczce jest też instrukcja HTML ze spisem treści.

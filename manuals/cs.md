@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.9. Uživatelská příručka
+# FMDX Studio 0.5.10. Uživatelská příručka
 
 FMDX Studio umožňuje poslouchat internetové přijímače FM-DX a KiwiSDR a ovládat je z klávesnice. Pro 64bitové Windows 10 nebo 11 můžete použít vydání x64, pro 32bitové Windows zvolte x86. Rozbalte celý archiv a spusťte FMDXStudio.exe.
 
@@ -89,6 +89,8 @@ V poli katalogu vyberte **RX-TX — všechny země** pro všechna místa označe
 Filtr **20,25 kHz I/Q** vybere přijímače označované jako „20 kHz“. Dalším filtrem omezíte výběr na kanály přístupné přes API. Lze je kombinovat s volnými kanály a s hledáním obce. Filtr bez časového limitu v celosvětovém seznamu vynechá omezení nečinnosti i denní limit poslechu z jedné IP a také záznamy, kde údaje chybějí nebo není uveden druh omezení. Samotné maskované kmitočty průchodu filtrem nebrání. Volby se ukládají.
 
 RX-TX uvádí polohy podle vlastního seznamu. Prázdný výsledek znamená, že žádný záznam neodpovídá zemi a hledanému textu. Vybraný KiwiSDR nebo kompatibilní Web-888 Studio prověří po stisku **Připojit**. **status=private** znamená, že provozovatel vypnul zveřejnění v oficiálním katalogu. Studio přesto požádá o zvukový kanál. Přijímač může požadovat heslo, mít obsazeno nebo omezovat dobu poslechu. Obnovením načtete katalog znovu.
+
+Zadáte-li na začátek hledaného výrazu minus, odpovídající položky se skryjí. Pokud přijímače za stejným proxy serverem nereagují, zadejte například `-proxy.kiwisdr.com`. Ostatní filtry zůstanou v platnosti.
 
 ### 3.3. Sloupce a řazení
 
@@ -224,6 +226,8 @@ Experimentální režim KCBS / EVS vyžaduje další dekodér, který není sou�
 
 ### 6.2. Služby DRM a Journaline
 
+V okně přijímače i v okně služeb zvolíte příslušnou pozici pomocí **Ctrl+1**, **Ctrl+2**, **Ctrl+3** nebo **Ctrl+4**. Platí to pro oba dekodéry. Při jediné službě, prázdné pozici nebo opětovné volbě stejné služby se nic nezmění. Po změně služby se Journaline vrátí na úvodní stránku.
+
 Po stisku **D** (DRM na serveru) nebo **Shift+D** (místní DRM) otevřete okno **Služby a data DRM** klávesou **X**, tlačítkem přijímače nebo z nabídky **Zobrazení**. Čtyři přepínače odpovídají místům v multiplexu. U každého uslyšíte číslo, název od vysílatele, ID a typ. Šipka nebo mezerník změní službu v dekodéru. Názvy a údaje někdy dorazí až po několika cyklech signalizace.
 
 Z pole **Parametry multiplexu a služeb** můžete číst a kopírovat poslední přijatou konfiguraci. Při aktualizaci se zachová místo čtení i výběr. Místní dekodér ukazuje typ objektu AAC, vzorkovací frekvence jádra a výstupu, délku rámce, SBR a způsob kódování sterea. U xHE-AAC také načítá z konfigurace vyplňování šumem a nástroje rozšíření pásma. V režimu serveru závisí rozsah údajů na hlášení Kiwi.
@@ -310,6 +314,12 @@ Tabulátorem přejděte na **Servery KiwiSDR**, šipkami vyberte řádek. V podr
 
 Adresa bez předpony v Ctrl+U i v oblíbených používá HTTP. Lze napsat také http:// nebo https://. Ohlásí-li přijímač při rozpoznávání **ext_api=0**, Studio nabídne jeho web. Enter na tlačítku pro otevření v prohlížeči otevře původní adresu, Esc vás k ní vrátí. V místní síti přijímače můžete zvolit **Připojit ve Studiu**, pokud zde provozovatel povoluje klientské aplikace. Když se ozve brána, ale odmítne zvukový stream, dialog ukáže kód HTTP a nabídne otevření webu.
 
+V okně **Čekárna KiwiSDR** stiskněte **Enter** na tlačítku **Zařadit se do fronty**. Pomocí **Tab** přejděte na **Stav fronty** a zjistěte své pořadí. Po přidělení kanálu začne přehrávání automaticky. Tlačítko **Opustit frontu** ponechá čekárnu otevřenou. **Esc** vás vrátí do seznamu přijímačů.
+
+Filtr bez časového limitu se týká délky poslechu. Můžete přidat filtry volných kanálů a přístupu přes API. Server může ověřit počet kanálů pro aplikace i po zahájení poslechu a poslat `too_busy`. Pokud nereaguje více adres pod `proxy.kiwisdr.com`, zkuste jinou doménu.
+
+Studio automaticky rozpozná některé brány Kiwi s jinou cestou ke zvuku. Pro Radiorubku zadejte v **Ctrl+U** adresu `https://sdr.radiorubka.org`. Ladění a volba režimu fungují jako obvykle. Dostupnost DRM na serveru závisí na přijímači.
+
 ### 8.2. Ladění FM-DX je zamknuté
 
 **Pouze správce** u názvu přijímače znamená, že společná nastavení mění správce. Jiný zámek vyžaduje heslo pro ladění. Zámek vaší relace Studio ohlásí asi po 2,5 s. Poslech, čtení RDS, místní hlasitost a nahrávání zůstávají dostupné. O opětovném odemčení se dozvíte i při vypnutých běžných hlášeních.
@@ -351,7 +361,7 @@ Po připojení zkuste **F3** a potom **F2** pro automatická hlášení. Zkontro
 
 - **FM-DX** — A pro anténu, S pro mono nebo automatické stereo, N pro potlačení šumu, Ctrl+I pro deník.
 - **KiwiSDR** — A pro AM, S pro SAM, L pro LSB, U pro USB, Shift+N pro potlačení šumu AM.
-- **DRM** — D na serveru, Shift+D místně, X pro služby, Shift+R pro záznam I/Q.
+- **DRM** — D na serveru, Shift+D místně, X pro služby, Ctrl+1 až Ctrl+4 pro výběr služby, Shift+R pro záznam I/Q.
 
 ## Autoři
 

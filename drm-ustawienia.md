@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.9. Ustawienia lokalnego dekodera DRM
+# FMDX Studio 0.5.10. Ustawienia lokalnego dekodera DRM
 
 Ten dodatek przyda się, gdy odbierasz DRM przez **Shift+D** i chcesz porównać ustawienia przy słabym sygnale. W zwykłym odsłuchu pozostaw wartości domyślne. Zmiany dotyczą dekodera na komputerze. Klawisz **D** wybiera dekoder na serwerze, który ma własne ustawienia.
 

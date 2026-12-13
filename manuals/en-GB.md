@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.9. User guide
+# FMDX Studio 0.5.10. User guide
 
 FMDX Studio lets you listen to FM-DX and KiwiSDR receivers over the internet and tune them from the keyboard. It runs on Windows 10 and 11. Choose x64 for 64-bit Windows or x86 for 32-bit Windows. Unzip the whole package and run FMDXStudio.exe.
 
@@ -89,6 +89,8 @@ In the Kiwi directory selector, **RX-TX — all countries** lists entries tagged
 Use **Only 20.25 kHz I/Q** for receivers marked “20 kHz” by Kiwi. **Receivers with API access** selects those advertising channels for applications. You can combine these with free channels and a location search. **Receivers with no time limit** on the worldwide list excludes receivers reporting an inactivity or daily per-IP limit, as well as entries with missing or unspecified limit information. Masked frequencies alone pass this filter. Studio remembers the filters.
 
 RX-TX supplies its own locations. An empty list means no entries match the country and search text. Studio checks the selected KiwiSDR or compatible Web-888 when you connect. **status=private** means the operator has turned off the receiver's official directory listing. Studio still requests an audio channel. The receiver may require a password, be full or enforce a listening limit. **Refresh** fetches the directory again.
+
+Start the search with a minus sign to exclude matching entries. For example, enter `-proxy.kiwisdr.com` if receivers using that proxy are not responding. The other filters stay in effect.
 
 ### 3.3. Columns and sorting
 
@@ -224,6 +226,8 @@ The experimental KCBS / EVS mode needs an extra decoder which is not included in
 
 ### 6.2. DRM services and Journaline
 
+In the receiver or the services dialogue, **Ctrl+1**, **Ctrl+2**, **Ctrl+3** and **Ctrl+4** select the corresponding service slot with either decoder. If only one service is broadcast, the slot is empty or the service is already selected, nothing changes. Changing service returns Journaline to its home page.
+
 After **D** (server DRM) or **Shift+D** (local DRM), press **X** to open **DRM services and data**. You can also use the receiver button or the **View** menu. Four radio buttons correspond to service slots in the multiplex. Each gives the number, label, ID and type. Use the arrows or Space to select a service. Allow a few signalling cycles for labels and other details to arrive.
 
 You can read and copy the latest configuration in **Multiplex and service parameters**. Updates preserve the reading position and selection. The local decoder shows the AAC object type, core and output sample rates, frame length, SBR and stereo coding. For xHE-AAC it also reads noise filling and bandwidth extension tools from the configuration. In server mode the available details depend on the Kiwi report.
@@ -310,6 +314,12 @@ Tab to **KiwiSDR servers** and use the arrows to select a row. **Server details*
 
 In **Ctrl+U** and Favourites, an address without a scheme uses HTTP. You can enter http:// or https:// explicitly. If auto-detection finds **ext_api=0**, Studio offers the receiver's website. Enter on **Open in browser** opens it. Esc returns to the address field. On the receiver's own network you can choose **Connect in Studio** if the operator allows local clients. If a gateway answers but refuses the audio connection, the dialogue gives the HTTP code and offers to open the original address.
 
+In the **KiwiSDR waiting room**, press **Enter** on **Enter queue**. Use **Tab** to check your position under **Queue status**. Playback starts automatically when the server assigns you a channel. **Exit queue** keeps the waiting room open. **Esc** returns to the receiver list.
+
+The time limit filter only concerns listening time. You can also filter for free channels and API access. A receiver can check the limit for external clients after audio starts and send `too_busy`. If several addresses under `proxy.kiwisdr.com` fail, try a different domain.
+
+Studio automatically recognises some Kiwi gateways with a different audio path. For Radiorubka, enter `https://sdr.radiorubka.org` in **Ctrl+U**. Tuning and mode selection work as usual. Server DRM depends on the receiver.
+
 ### 8.2. FM-DX tuning is locked
 
 **Admin only** beside the receiver name means an administrator controls shared settings. Other receivers use a tuning password. Studio reports a lock affecting your session after about 2.5 seconds. You can still listen, read RDS, adjust local volume and record. Studio announces when control is restored, even with routine announcements off.
@@ -351,7 +361,7 @@ Try **F3** after connecting, then **F2** for automatic announcements. Check the 
 
 - **FM-DX** — A for aerial, S for mono or automatic stereo, N for noise reduction, Ctrl+I for logging.
 - **KiwiSDR** — A for AM, S for SAM, L for LSB, U for USB, Shift+N for AM noise reduction.
-- **DRM** — D for server, Shift+D for local, X for services, Shift+R for I/Q recording.
+- **DRM** — D for server, Shift+D for local, X for services, Ctrl+1 to Ctrl+4 to select a service, Shift+R for I/Q recording.
 
 ## Credits
 

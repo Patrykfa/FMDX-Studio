@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.9. Instrukcja użytkownika
+# FMDX Studio 0.5.10. Instrukcja użytkownika
 
 FMDX Studio pozwala słuchać radia przez odbiorniki podłączone do internetu. Wybierz **FM-DX**, jeśli interesuje Cię UKF, nazwa stacji i dane RDS. Wybierz **KiwiSDR**, jeśli chcesz mieć własny kanał do słuchania na falach długich, średnich lub krótkich. O tym, jakie stacje odbierzesz, decydują położenie i antena zdalnego odbiornika.
 
@@ -93,6 +93,8 @@ W **Ctrl+O** wybierz **KiwiSDR**. W polskiej wersji **Alt+I** wybiera KiwiSDR, a
 - **RX-TX — wszystkie kraje** to drugi wykaz. Po pobraniu listy możesz wybrać jeden kraj. Widok wszystkich krajów obejmuje również wpisy bez lokalizacji. Odbiornik oznaczony `status=private` może mieć wyłączone publikowanie w oficjalnym katalogu. O dostępie do kanału decyduje operator.
 
 W polu **Szukaj** wpisz część nazwy, adresu, miejscowości, lokatora lub opisu anteny. Jeśli lista jest pusta, usuń tekst wyszukiwania, wyłącz część filtrów i użyj **Odśwież**. Studio pamięta ustawienia katalogu. Dostępność kanału może się zmienić przed połączeniem.
+
+Aby pominąć pasujące wpisy, zacznij wyszukiwanie od minusa. Na przykład wpisz `-proxy.kiwisdr.com`, gdy odbiorniki korzystające z tego samego serwera pośredniczącego nie odpowiadają. Pozostałe filtry nadal działają.
 
 ### 3.3. Kolumny i sortowanie listy KiwiSDR
 
@@ -225,6 +227,8 @@ Poczekaj na synchronizację. Najpierw może pojawić się nazwa nadawcy, a dopie
 
 ### 6.2. Wybieranie programu i czytanie Journaline
 
+W oknie odbiornika i w oknie usług **Ctrl+1**, **Ctrl+2**, **Ctrl+3** i **Ctrl+4** wybierają odpowiednią pozycję w multipleksie. Działają z dekoderem serwera i lokalnym. Przy jednej usłudze, pustej pozycji lub ponownym wyborze tej samej usługi nic się nie zmienia. Po zmianie usługi Journaline wraca na stronę główną.
+
 Naciśnij **X**, aby otworzyć **Usługi i dane DRM**. Jedna transmisja może zawierać do czterech usług. Strzałkami lub spacją wybierz usługę audio. **F4** w oknie odbiornika podaje nazwę bieżącej usługi i jej przepływność, jeśli jest znana.
 
 W polu **Parametry multipleksu i usług** możesz czytać i kopiować konfigurację. Przy aktualizacji pozostają zachowane zaznaczenie i pozycja kursora.
@@ -309,6 +313,12 @@ Zmodyfikowane serwery FM-DX mogą inaczej przesyłać dźwięk, polecenia stroje
 
 Gdy KiwiSDR jest zajęty lub upłynął limit słuchania, odczytaj przyczynę w oknie **Połączenie KiwiSDR**. Przy oznaczeniu **Tylko przeglądarka** skorzystaj z **Otwórz w przeglądarce**. Jeśli operator dopuszcza aplikacje w swojej sieci lokalnej i korzystasz z tej sieci, możesz wybrać **Połącz w Studio**.
 
+Gdy pojawi się **Poczekalnia KiwiSDR**, naciśnij **Enter** na przycisku **Dołącz do kolejki**. Klawiszem **Tab** możesz przejść do pola **Stan kolejki** i sprawdzić swoje miejsce. Gdy serwer przydzieli kanał, odbiór rozpocznie się automatycznie. Przycisk **Opuść kolejkę** pozwala zostać w poczekalni. **Esc** zamyka ją i wraca do listy serwerów.
+
+Filtr **Tylko bez limitu czasu** dotyczy długości odsłuchu. Warto zaznaczyć też **Tylko wolne odbiorniki** i **Tylko z dostępem przez API**. Serwer może sprawdzić liczbę kanałów dla aplikacji już po rozpoczęciu odsłuchu i odesłać `too_busy`. Gdy kilka adresów w domenie `proxy.kiwisdr.com` nie odpowiada, spróbuj odbiornika spoza tej domeny.
+
+Studio samodzielnie rozpoznaje część bram Kiwi z inną ścieżką audio. Dla Radiorubki wpisz w **Ctrl+U** adres `https://sdr.radiorubka.org`. Strojenie i wybór trybu działają jak na pozostałych odbiornikach. Dostępność dekodera DRM na serwerze zależy od operatora.
+
 ### 8.2. Słychać FM-DX, ale nie można stroić
 
 Sprawdź pole **Stan połączenia**. Jeśli operator wymaga hasła do strojenia, użyj **Ctrl+B**, sprawdź adres, wpisz przyznane hasło i zatwierdź. Przy **Admin only** zmieniać nastawy może administrator. Nadal możesz słuchać, czytać RDS, regulować głośność i nagrywać.
@@ -348,7 +358,7 @@ Brakujące pole przywrócisz w menu **Widok** dla właściwego odbiornika. Jeśl
 
 - **FM-DX**. Klawisz **A** zmienia antenę, **S** przełącza mono i automatykę, **Q** zmienia iMS, **W** zmienia EQ. **N** lub **Shift+N** przełącza lokalne odszumianie. **Ctrl+B** otwiera logowanie. **Ctrl+I** zapisuje wpis w dzienniku.
 - **KiwiSDR**. Klawisz **A** wybiera AM i jej szerokość, **S** włącza SAM, **L** i **U** wybierają LSB lub USB. **P** zwęża filtr, **Shift+P** go poszerza. **Z** zmienia odstęp 9 lub 10 kHz w trybie Auto. **Shift+N** przełącza odszumianie AM.
-- **DRM na KiwiSDR**. Klawisz **D** uruchamia dekoder serwera, **Shift+D** lokalny, **X** otwiera usługi, **Shift+R** nagrywa sygnał I/Q.
+- **DRM na KiwiSDR**. Klawisz **D** uruchamia dekoder serwera, **Shift+D** lokalny, **X** otwiera usługi, **Ctrl+1** do **Ctrl+4** wybierają usługę, **Shift+R** nagrywa sygnał I/Q.
 
 ## Autorzy
 

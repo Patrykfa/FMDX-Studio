@@ -2,12 +2,18 @@
 
 FMDX Studio pozwala słuchać radia przez internetowe odbiorniki FM-DX Webserver i KiwiSDR. Możesz wyszukiwać stacje, czytać RDS, odbierać cyfrowe radio DRM, nagrywać audycje i prowadzić dziennik odbioru. Program działa w Windows 10 i 11. Obsługuje klawiaturę, NVDA, JAWS i głosy SAPI.
 
-## Pobierz wersję 0.5.9
+## Pobierz wersję 0.5.10
 
-- [FMDX Studio dla Windows 64-bitowego, ZIP x64](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.9/FMDXStudio-0.5.9-x64.zip)
-- [FMDX Studio dla Windows 32-bitowego, ZIP x86](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.9/FMDXStudio-0.5.9-x86.zip)
+- [FMDX Studio dla Windows 64-bitowego, ZIP x64](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.10/FMDXStudio-0.5.10-x64.zip)
+- [FMDX Studio dla Windows 32-bitowego, ZIP x86](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.10/FMDXStudio-0.5.10-x86.zip)
 
 Każda paczka zawiera program, biblioteki, gotowe dekodery DRM i instrukcję. Wystarczy jeden ZIP. Do uruchomienia nie potrzebujesz instalatora ani własnego tunera.
+
+## Nowości w KiwiSDR i DRM
+
+- Jeśli odbiornik udostępnia poczekalnię, naciśnij **Enter** na przycisku **Dołącz do kolejki**. Klawiszem **Tab** przejdziesz do informacji o swoim miejscu. Odsłuch rozpocznie się po przydzieleniu kanału.
+- **Ctrl+1** do **Ctrl+4** wybierają usługę DRM bezpośrednio w odbiorniku. Przy jednej usłudze skróty niczego nie zmieniają.
+- Żeby połączyć się z Radiorubką, naciśnij **Ctrl+U** i wpisz `https://sdr.radiorubka.org`.
 
 ## Pierwsze uruchomienie
 
@@ -38,7 +44,7 @@ Każda paczka zawiera program, biblioteki, gotowe dekodery DRM i instrukcję. Wy
 
 - [Ustawienia lokalnego dekodera DRM](drm-ustawienia.md)
 - [Historia zmian](CHANGELOG.md)
-- [Wydanie 0.5.9, sumy SHA-256 i źródła dekoderów DRM](https://github.com/Patrykfa/FMDX-Studio/releases/tag/v0.5.9)
+- [Wydanie 0.5.10, sumy SHA-256 i źródła dekoderów DRM](https://github.com/Patrykfa/FMDX-Studio/releases/tag/v0.5.10)
 - [Autorzy i licencje komponentów](THIRD_PARTY.md)
 
 Copyright 2026 by Pompsoft, Patryk Faliszewski. Portions copyright 2026 TD Programs. [TD Programs](https://tdprograms.ovh/)
