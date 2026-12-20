@@ -1,11 +1,31 @@
 # Historia zmian FMDX Studio
 
+## 0.6 beta 1
+
+### HD Radio na AM
+
+Obsługa HD Radio jest wczesną wersją koncepcyjną. Chętnie poznamy [opinie użytkowników](https://github.com/Patrykfa/FMDX-Studio/issues).
+
+- **Shift+H** uruchamia lokalny dekoder. Studio wykorzystuje jeden kanał KiwiSDR. Odbiera MA3 na częstotliwości stacji, a w hybrydowym MA1 szuka sygnału w górnej lub dolnej wstędze. Przy dostatecznej jakości sygnału jedna wstęga w kanale I/Q 12 kHz pozwala odtworzyć podstawowy dźwięk MA1.
+- **X** otwiera okno programów i mierników. **Ctrl+1** do **Ctrl+8** wybierają dostępne programy. W polu **Wybór sygnału HD** można zatrzymać wyszukiwanie na jednej wstędze lub na środku kanału. **Home** przywraca automatykę.
+- **F4** odczytuje dane stacji i audycji, **F5** jakość sygnału, a **F6** otwiera raport. Nazwa z SIS może pojawić się przed dźwiękiem. Mierniki pokazują także przepływność i liczbę poprawnie odczytanych pakietów audio.
+- **R** nagrywa zdekodowany dźwięk, a **Shift+R** zapisuje próbki I/Q nawet w czasie szukania sygnału. Zmiana wstęgi otwiera osobny plik I/Q. **A** przywraca analogowy odbiór AM.
+- Odbiór MA1 z pojedynczej wstęgi i opcjonalna warstwa ulepszona HDC są eksperymentalne. Domyślnie działa warstwa podstawowa.
+
+### KiwiSDR
+
+- **Shift+T** przełącza lokalny filtr **Auto Notch**. Ogranicza on stałe tony w odsłuchu AM, SAM, SAL, SAU, USB i LSB. Działa niezależnie od odszumiania pod **Shift+N** i nie zmienia zawartości pliku WAV.
+- W **Narzędzia → Opcje → Zaawansowane** można ustawić szybkość synchronizacji SAM, tłumienie jednej wstęgi, kompensację zaników i blokadę składowej stałej. W tej samej grupie są ustawienia AGC i przycisk przywracający wartości domyślne. Dotychczasowe domyślne parametry AGC pozostają bez zmian.
+- W polu **Próg AGC (dB)** klawisz **Page Up** obniża próg o 6 dB, a **Page Down** podnosi go o 6 dB. Strzałki zmieniają wartość o 1 dB.
+- W katalogu i Ulubionych polecenie **Sprawdź stan** pod **Shift+F10** pobiera informacje z odbiornika bez zajmowania kanału audio. W katalogu światowym dodano filtr **Mniej użytkowników niż kanałów API**.
+- Studio obsługuje przekierowania między publicznymi bramami KiwiSDR i zachowuje sesję po sprawdzeniu statusu. Przy braku odpowiedzi po otwarciu kanału podaje liczbę użytkowników i limit API, jeśli odbiornik udostępnia te dane.
+
 ## 0.5.10
 
-- Wyszukiwanie w katalogu KiwiSDR pozwala wykluczyć wpisy. Tekst `-proxy.kiwisdr.com` pomija odbiorniki korzystające z tego pośrednika i zachowuje pozostałe filtry.
+- Wyszukiwanie w katalogu KiwiSDR pozwala wykluczyć wpisy. Wpisanie minusa przed szukanym tekstem pozostawia na liście odbiorniki, których opis nie zawiera tego tekstu.
 - Ctrl+1 do Ctrl+4 wybierają usługę DRM bez otwierania okna usług. Skróty działają też w tym oknie. Przy jednej usłudze lub pustej pozycji nic się nie zmienia.
 - Gdy KiwiSDR oferuje poczekalnię, Enter dołącza do kolejki. Możesz sprawdzić swoje miejsce, opuścić kolejkę i wrócić do listy przez Esc. Po przydzieleniu kanału odsłuch zaczyna się automatycznie.
-- Studio obsługuje alternatywną ścieżkę audio w bramach takich jak Radiorubka. Adres https://sdr.radiorubka.org można wpisać przez Ctrl+U. Program nadal używa WinHTTP i własnego toru audio.
+- Studio rozpoznaje alternatywną ścieżkę audio stosowaną przez część bram KiwiSDR.
 - Studio podtrzymuje połączenia KiwiSDR niezależnie od pracy wyjścia audio. Komunikat o przerwaniu odsłuchu przez serwer odróżnia ten przypadek od braku miejsca przy łączeniu.
 
 ## 0.5.9
@@ -30,14 +50,14 @@
 - Lokalny DRM pod Shift+D odtwarza do dziewięciu kolejnych uszkodzonych ramek klasycznego AAC z danych odzyskanych przez HCR. Próg wynosi 30% przesłanych linii widma. Jedna poprawna ramka odnawia limit. Usunięto dodatkowe wyciszanie całej ramki na granicy odbioru.
 - Przy braku danych kodek może zamaskować do czterech ramek o znanym czasie. Raport dekodera podaje osobno ramki poprawne, częściowo odzyskane, maskowane i pominięte.
 - Po chwilowej utracie FAC lokalny odbiornik przez około osiem sekund zachowuje parametry rozpoznanej usługi. Po powrocie sygnału może wznowić odsłuch z tymi parametrami. Zmiana usługi lub konfiguracji rozpoczyna dekodowanie od nowa.
-- W eksperymentalnym KCBS / EVS utrata pakietu nie wycisza już całych 400 ms grupy. Odbiornik odtwarza kompletne jednostki 20 ms z pakietów o poprawnym CRC. Próbę wykonano również na oryginalnym I/Q z 3205 kHz.
+- W eksperymentalnym KCBS / EVS utrata pakietu nie wycisza już całych 400 ms grupy. Odbiornik odtwarza kompletne jednostki 20 ms z pakietów o poprawnym CRC.
 
 ## 0.5.5
 
 - Ctrl+F w odbiorniku zapisuje częstotliwość, nastawy i hasło sesji w ulubionych. Krótki komunikat potwierdza zapis, a ponowne użycie skrótu z tymi samymi nastawami rozpoznaje istniejący wpis.
 - W FM-DX pole PI jest przed PS. Menu Widok pozwala ukrywać pola oddzielnie dla FM-DX i KiwiSDR. Skróty działają również przy ukrytych polach.
 - KiwiSDR ma raster Auto z przełączaniem 9/10 kHz klawiszem Z. Poza zakresem 110–1791 kHz raster wynosi 5 kHz.
-- Przy rozpoczęciu odbioru IQ Studio ponownie ustawia pełne pasmo po nadejściu pierwszych próbek. Umożliwia to lokalny odbiór DRM na 603 kHz na odbiornikach zgodnych z Kiwi, które uruchamiają kanał z filtrem głosowym.
+- Przy rozpoczęciu odbioru IQ Studio ponownie ustawia pełne pasmo po nadejściu pierwszych próbek. Pozwala to odbierać lokalny DRM również wtedy, gdy serwer początkowo ustawia filtr głosowy.
 - Gdy publiczny odbiornik przekierowuje do innego Kiwi z dostępnym API, Studio otwiera wskazany odbiornik. Hasła pozostają przypisane do zapisanego adresu.
 
 ## 0.5.4
@@ -70,10 +90,8 @@
 - W oknie FM-DX i Kiwi można od razu wpisywać częstotliwość, także z pól odczytu. W FM-DX `875` oznacza 87,5 MHz. W Kiwi pola granic filtra zachowują własną edycję.
 - Po błędzie połączenia Studio przywraca listę odbiorników i zaznaczenie. W katalogu Kiwi poprawiono odczyt emoji zapisanych przez odbiornik jako sekwencje Unicode.
 - Bezpieczne buforowanie obsługuje limit 4 s. Odsłuch zaczyna z zapasem około 3,2 s i nadgania stopniowo dopiero po wzroście kolejki.
-
 - **F1** otwiera instrukcję w języku interfejsu. Wszystkie sześć wersji można też czytać bez uruchamiania programu. Poprawiono nazwy poleceń, filtrów i komunikaty głosowe.
 - Studio próbuje połączyć się z odbiornikiem z RX-TX również wtedy, gdy operator wyłączył wyświetlanie go w oficjalnym katalogu KiwiSDR.
-
 - W katalogu Kiwi można wybrać **RX-TX — wszystkie kraje** lub pojedynczy kraj z pobranego wykazu. Pełny widok obejmuje także wpisy KiwiSDR bez kraju.
 - W polu częstotliwości Kiwi lewo i prawo stroją według wybranego rastra. Góra i dół stroją co 100 Hz przy kroku do 5 kHz oraz co 1 kHz przy kroku od 9 kHz. Po naciśnięciu Enter w Kiwi i FM-DX można od razu wpisać kolejną częstotliwość.
 - **Ctrl+Shift+F** otwiera ulubione serwery bezpośrednio z okna sterowania FM-DX lub KiwiSDR.
@@ -82,8 +100,7 @@
 
 ## 0.4.9
 
-- W oknie Kiwi dodano eksperymentalny tryb KCBS / EVS dostępny z menu Narzędzia i listy emisji. Z poprawnych grup usługi A00002 powstaje częściowo rozpoznawalny odsłuch. Działa nagrywanie audio i I/Q.
-- W koncepcie Kiwi opisano pomiar sygnalizacji dostępu warunkowego i budowę strumienia z 6140 kHz.
+- W oknie Kiwi dodano eksperymentalny tryb KCBS / EVS dostępny z menu Narzędzia i listy emisji. Działa nagrywanie audio i I/Q.
 
 ## 0.4.8
 

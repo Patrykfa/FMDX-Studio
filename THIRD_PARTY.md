@@ -1,4 +1,4 @@
-# Biblioteki i dekodery FMDX Studio 0.5.10
+# Biblioteki i dekodery FMDX Studio 0.6 beta 1
 
 W paczkach dla Windows pliki licencyjne znajdują się w folderze `licenses`. Program korzysta z wymienialnych bibliotek Tolk, NVDA Controller Client i libspecbleach. Można je zastąpić wersjami zgodnymi z ich interfejsami i architekturą programu. Dozwolone są modyfikacje tych bibliotek i analiza działania programu w celu debugowania takich modyfikacji zgodnie z odpowiednimi licencjami LGPL.
 
@@ -16,13 +16,19 @@ W paczkach dla Windows pliki licencyjne znajdują się w folderze `licenses`. Pr
 
 ## Dekodery lokalnego DRM
 
-Wersja 0.5.10 używa tych samych trzech plików dekodera co wersja 0.5.9. [Pobierz źródła dekoderów DRM dla wydania 0.5.9](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.5.9/FMDXStudio-0.5.9-DRM-decoders-source.zip). Ten bezpłatny zestaw obejmuje źródła odtwarzające trzy pliki z folderu `drm`, poprawki, zależności i skrypty budowy dla x64 i x86.
+[Pobierz źródła dekoderów DRM](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.6-beta1/FMDXStudio-0.6-beta1-DRM-decoders-source.zip). Ten bezpłatny zestaw obejmuje źródła odtwarzające trzy pliki z folderu `drm`, poprawki, zależności i skrypty budowy dla x64 i x86.
 
 - `KiwiDrm.exe` wykorzystuje [Dream 2.3](https://github.com/Drm-tools/dream/tree/2.3), GPL w wersji 2 lub nowszej. Zmiany z 21–27 listopada 2026 obejmują wejście I/Q, wyjście ramek DRM, Journaline, synchronizację i odzyskiwanie uszkodzonych danych. Pliki `licenses/Dream-authors.txt` i `licenses/Dream-GPL-2.txt`.
 - [FFTW 3.3.5](https://www.fftw.org/), GPL w wersji 2 lub nowszej. Pliki `licenses/FFTW-copyright.txt` i `licenses/FFTW-GPL-2.txt`.
 - [SpeexDSP 1.2.1](https://gitlab.xiph.org/xiph/speexdsp), BSD. Plik `licenses/SpeexDSP.txt`.
 - `FdkDrm.exe` przekazuje jednostki audio do biblioteki AAC. Licencję adaptera zawiera `licenses/FdkDrm-0BSD.txt`.
 - `libfdk-aac-2.dll` to **Third-Party Modified Version of the Fraunhofer FDK AAC Codec Library for Android**. Oryginalne [FDK AAC 2.0.3](https://github.com/mstorsjo/fdk-aac/tree/v2.0.3) zmieniono 26 i 27 listopada 2026, dodając odzysk częściowo uszkodzonych ramek DRM AAC. Pełne warunki znajdują się w `licenses/FDK-AAC.txt`. Zestaw źródeł dekoderów zawiera oryginał oraz obie poprawki.
+
+## Lokalny dekoder HD Radio na AM
+
+- Oddzielny program `hd/KiwiHd.exe` jest zbudowany na licencji GPLv3 lub nowszej. Wykorzystuje część [nrsc5](https://github.com/theori-io/nrsc5/tree/1455dfc4514d84af89c35b64f7d4c4b27c8d4775) i zmieniony tor odbioru AM. Pliki `licenses/nrsc5.txt` i `licenses/GPL-3.txt`.
+- [FAAD2 2.11.2](https://github.com/knik0/faad2/tree/2.11.2) z poprawką HDC z nrsc5 i zmianami dla oddzielnego strumienia stereo. GPLv2 lub nowsza. Plik `licenses/FAAD2.txt`. Code from FAAD2 is copyright (c) Nero AG, www.nero.com
+- [Pobierz źródła dekodera HD Radio](https://github.com/Patrykfa/FMDX-Studio/releases/download/v0.6-beta1/FMDXStudio-0.6-beta1-HD-decoder-source.zip). Zestaw zawiera kod, poprawki, zależności, opis zmian z grudnia 2026 r. i skrypt kompilacji dla x64 i x86.
 
 ## Autorzy
 

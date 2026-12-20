@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.10. User guide
+# FMDX Studio 0.6 beta 1. User guide
 
 FMDX Studio lets you listen to FM-DX and KiwiSDR receivers over the internet and tune them from the keyboard. It runs on Windows 10 and 11. Choose x64 for 64-bit Windows or x86 for 32-bit Windows. Unzip the whole package and run FMDXStudio.exe.
 
@@ -19,6 +19,8 @@ In **F1** help, press **1–9** to jump to a chapter. **Ctrl+Home** returns to t
 - [9. Keyboard shortcuts](#9-keyboard-shortcuts)
 
 ## 1. First steps
+
+Check that the `hd` and `drm` folders are alongside `FMDXStudio.exe`. Studio uses them to decode HD Radio and local DRM.
 
 ### 1.1. First FM-DX reception
 
@@ -52,8 +54,8 @@ Under **View → FM-DX fields** or **KiwiSDR fields**, choose which fields appea
 ### 2.2. Readings on demand
 
 - **F3** reads the current frequency and, on FM-DX, the PS station name if received. Press Enter first if you are still typing a frequency.
-- **F4** reads PI and RadioText on FM-DX. In either DRM mode it reads the selected service name and its bit rate in kbit/s when available.
-- **F5** reads the band, filter bandwidth, aerial and mono/stereo status on FM-DX. On Kiwi it reads the selected mode, such as AM, SAM or USB.
+- **F4** reads PI and RadioText on FM-DX. In either DRM mode it reads the selected service name and its bit rate in kbit/s when available. In HD Radio it reads programme details, including the artist and title if available.
+- **F5** reads the band, filter bandwidth, aerial and mono/stereo status on FM-DX. On Kiwi it reads the selected mode, such as AM, SAM or USB. In HD Radio it reads reception quality.
 
 Leave focus in an RDS field for live braille. Use arrows in multiline fields or **Ctrl+C** on selected text. With Studio speech on, Down on the last line of PS, PI or RT reads the current value. Meters update roughly every half second, even in the focused field. **F6** takes a snapshot you can read at leisure and includes a button to copy RDS.
 
@@ -66,9 +68,9 @@ Studio announces the new setting and remembers it. You can check the settings in
 
 **Tools → Options → Automatic announcements** offers Automatic, SAPI, NVDA, JAWS or speech off. With SAPI forced, select an installed voice, rate, pitch and volume. The 20 optional readings cover frequency, PS, PI, RT, filter bandwidth, aerial, reception mode, volume, signal, ACI, CCI, current bandwidth, listener count, transmitter, both RDS data groups, iMS, EQ, connection status and Kiwi de-emphasis. iMS and EQ have separate checkboxes. A new profile starts with all automatic field readings off. Braille updates as data arrives. Speech waits briefly for related parts of PS or text before queuing the announcement.
 
-Select **Transmitter** to hear the main match in the interface language, for example “BBC Radio 1, power 10 kW, Hereford, distance 34 km, 295 degrees”. Studio skips missing fields. The transmitter field and F6 include the full details and any other matches.
+Select **Transmitter** to hear the most likely match in the interface language. The announcement includes the station, power, site, distance and bearing when known. To read all matches, use the transmitter field or press **F6**.
 
-After connecting, Studio gathers readings for about 0.65–1.5 seconds. “Connected” is followed by available selected fields, beginning with frequency as a value and unit. The short station name is introduced by “PS”, for example “PS BBC R1”. RadioText arriving later is spoken once assembled. Connection status shows playback state. Playback errors are also announced.
+After connecting, Studio gathers readings for about 0.65–1.5 seconds. “Connected” is followed by available selected fields, beginning with frequency as a value and unit. The short station name is introduced by “PS”. RadioText arriving later is spoken once assembled. Connection status shows playback state. Playback errors are also announced.
 
 ### 2.4. Language and start-up
 
@@ -90,7 +92,11 @@ Use **Only 20.25 kHz I/Q** for receivers marked “20 kHz” by Kiwi. **Receiver
 
 RX-TX supplies its own locations. An empty list means no entries match the country and search text. Studio checks the selected KiwiSDR or compatible Web-888 when you connect. **status=private** means the operator has turned off the receiver's official directory listing. Studio still requests an audio channel. The receiver may require a password, be full or enforce a listening limit. **Refresh** fetches the directory again.
 
-Start the search with a minus sign to exclude matching entries. For example, enter `-proxy.kiwisdr.com` if receivers using that proxy are not responding. The other filters stay in effect.
+In the worldwide directory, **Fewer users than API channels** (**Alt+U**) selects receivers with a free channel and fewer users in total than the application limit. Combine this with the time limit filter. Some usable receivers may disappear because the count includes browsers.
+
+In the directory or Favourites, press **Shift+F10** on a Kiwi and choose **Check status**. Studio reads `/status` without taking an audio channel. Use the arrows to read the current user count, API limit and time limit information. **Esc** returns to the list.
+
+To hide entries containing a particular name or part of an address, put a minus sign directly before the search text. The other filters stay in effect.
 
 ### 3.3. Columns and sorting
 
@@ -135,9 +141,9 @@ In either receiver, type a frequency and press **Enter**. Studio selects the who
 
 Readings update when the tuner confirms a setting, including changes by other listeners. If nothing confirms a command within about 2.5 seconds, Studio reports it in Connection status.
 
-You can use iMS, EQ, both or neither. The receiver sets both with one command. Q preserves the known EQ setting and W preserves iMS. If the receiver also changes the other filter, Studio requests the chosen pair once more. For example, if disabling iMS also enables a previously disabled EQ, Studio requests both off. If the pair is still unconfirmed, Studio announces this and gives the last reported states in Connection status.
+You can select iMS, EQ, both or neither. **Q** keeps the current EQ setting and **W** keeps the iMS setting. The tuner receives both settings together. If it changes the other filter as well, Studio sends your selection once more. If the tuner still does not confirm it, Studio announces the last reported states and shows them in Connection status.
 
-Some receivers, such as HDX Poznań, report an unknown filter state. If you have not yet chosen the other filter in the session, Q or W opens **Choose filters**. Select both off, iMS only, EQ only or both on. Enter sends the pair and Esc closes without sending it. When both states are unknown Q suggests iMS only and W suggests EQ only. While connected, subsequent presses use your choice if the receiver still reports no clear state. Menu ticks reflect the tuner's reports. Connecting alone leaves the filters as found.
+Some receivers report an unknown filter state. If you have not yet chosen the other filter in the session, Q or W opens **Choose filters**. Select both off, iMS only, EQ only or both on. Enter sends the pair and Esc closes without sending it. When both states are unknown Q suggests iMS only and W suggests EQ only. While connected, subsequent presses use your choice if the receiver still reports no clear state. Menu ticks reflect the tuner's reports. Connecting alone leaves the filters as found.
 
 On a TEF668x with recognised firmware, **Filter bandwidth** offers 3, 4, 6 and 8 kHz on long, medium and short wave. Tuning back to OIRT or FM restores the FM filters. If the server only reports the current bandwidth, the value is marked “read-only”.
 
@@ -205,13 +211,60 @@ Select a reception mode from the list or use the keys below. Filter edges are in
 - **S** selects synchronous AM. **Shift+S** cycles through SAM, SAL (lower sideband), SAU (upper sideband), SAS (stereo) and QAM (C-QUAM stereo). **W** resets the PLL in these modes.
 - **P** narrows the passband and **Shift+P** widens it.
 
+**If you hear a steady whistle**, press **Shift+T** or choose **Tools → Auto Notch (KiwiSDR)**. Studio suppresses persistent tones locally in standard, wide and narrow AM, SAM, SAL, SAU, USB and LSB. Recordings keep the incoming audio. The filter starts off. It is independent of AM noise reduction (**Shift+N**) and is bypassed in CW, NBFM, stereo, I/Q and digital modes. Sustained musical notes can also be affected. Press **Shift+T** again to compare.
+
+In **Tools → Options → Advanced**, press **Tab** to reach **Advanced KiwiSDR settings**. This group contains **Local Auto Notch (Shift+T)**, synchronous AM and automatic gain control (AGC). Press **OK** to apply your changes. To start over, choose **Restore KiwiSDR defaults** and confirm with **OK**.
+
+- **SAM PLL speed** sets how quickly Kiwi tracks the carrier. Start with **Medium**. For a weak, steady carrier try **DX**. **Fast** follows changes more quickly. Press **W** in the receiver to restart synchronisation.
+- **SAM sideband suppression** applies in SAM. If you hear interference on one side of the carrier, select the side to suppress. By default neither side is suppressed.
+- **Fade compensation** helps even out changes caused by fading. **Block DC** removes a constant offset from the signal. Both are off by default.
+
+KiwiSDR demodulates the signal on the receiver, so changes to synchronous AM also affect the sound recorded with **Fade compensation**.
+
 ### 5.3. Gain, compression and de-emphasis
 
-- **Minus** lowers the AGC threshold by 1 dB. **Equals** raises it. In IQ or local DRM, Tab to **I/Q gain**. The default is Automatic (AGC). Select 0–120 dB for fixed gain, then use Minus and Equals for 1 dB steps. Home in the list restores AGC. You can still type a leading minus in the lower filter edge field.
+- **Minus** lowers the AGC threshold by 1 dB. **Equals** raises it. In the AGC threshold field, **Page Up** lowers the threshold by 6 dB and **Page Down** raises it by 6 dB. The arrow keys move in 1 dB steps from −130 to 0 dB.
+
+In **Advanced KiwiSDR settings**, adjust how the gain responds when the signal level changes.
+
+- **AGC hang** delays the rise in gain after a strong signal. It can reduce sudden increases in noise between words. It starts off.
+- **AGC slope** sets how much the output level changes as the input rises above the threshold. The range is 0–10 and the default is 6.
+- **AGC decay** sets how quickly gain recovers when the signal weakens. Longer times give steadier levels. The range is 20–5000 ms and the default is 1000 ms.
+
+In IQ, local DRM or HD Radio, Tab to **I/Q gain**. The default is Automatic (AGC). Select 0–120 dB for fixed gain, then use Minus and Equals for 1 dB steps. **Home** in the list restores AGC. You can still type a leading minus in the lower filter edge field.
+
 - **C** toggles mono audio compression. Stereo and I/Q use full samples.
 - **/**, the slash key beside the full stop on a UK keyboard, switches **Kiwi de-emphasis** for your channel. In AM, mono synchronous SAM/SAL/SAU, SSB and CW the choices are off, 75 µs and 50 µs. In NBFM they are off, bass cut and bass retained (+LF). You can also select them from the list. Studio remembers separate settings for NBFM and the other mono modes.
 
-If Studio speech is on, slash announces the selected de-emphasis immediately. Select **Kiwi de-emphasis** under **Options → Automatic announcements** to hear it on connection or after a mode change. F6 also shows the setting. KiwiSDR versions from 1.577 apply de-emphasis on the server, including the mono audio recorded to WAV. In IQ, either DRM mode, SAS and QAM, slash announces that de-emphasis is unavailable.
+If Studio speech is on, slash announces the selected de-emphasis immediately. Select **Kiwi de-emphasis** under **Options → Automatic announcements** to hear it on connection or after a mode change. F6 also shows the setting. KiwiSDR versions from 1.577 apply de-emphasis on the server, including the mono audio recorded to WAV. In IQ, either DRM mode, HD Radio, SAS and QAM, slash announces that de-emphasis is unavailable.
+
+### 5.4. HD Radio on AM
+
+**HD Radio support is at a very early, proof-of-concept stage.** Audio may cut out or remain silent even if you see the station name. We welcome [your feedback](https://github.com/Patrykfa/FMDX-Studio/issues).
+
+Tune to the station frequency and press **Shift+H**. Studio checks the centre for MA3 and can retune the same Kiwi channel to the upper or lower MA1 sideband. Allow around 15 seconds. You will hear silence during acquisition or signal loss. Press **A** in the receiver to return to AM at the station frequency.
+
+With 12 kHz I/Q, one clear sideband can carry enough data for MA1 base audio. Leave the station frequency in the tuning field. Studio shifts the Kiwi channel centre by 10 kHz for a 12 kHz channel or by 7.5 kHz for a 20.25 kHz channel. The meters show the actual Kiwi frequency. After selecting a sideband, the decoder needs several seconds of uninterrupted reception to collect P1 data.
+
+**X** opens **HD Radio services and data**. Press **Tab** to move from the programme list to **Audio layer**, **HD signal selection**, station text and meters. Choose a programme with the arrows or **Ctrl+1** to **Ctrl+8**. Only programmes with decoded audio are selectable. **F4** reads programme details including artist and title when available. **Esc** closes the window. In the receiver **R** records decoded audio to WAV.
+
+To stay on one sideband, press **Tab** twice from the programme list to reach **HD signal selection**. Use the arrows to select **MA1, upper sideband**, **MA1, lower sideband** or **MA3, centre**. Choices outside the receiver range are omitted. **Home** restores **Automatic**. Changing the station frequency or leaving HD also restores automatic selection.
+
+The base layer is the default. With 20.25 kHz I/Q, try **Enhanced when available** for an extra layer of the same programme. If it cannot be decoded, digital base audio continues. HD2 is a separate programme. The text shows the active layer. The meters show actual Kiwi tuning, offset, P1 errors, HDC packets and P3 status. Training symbols alone do not confirm audio.
+
+The receiver and **X** show the station name in **Station (PS)**, the FCC Facility ID in **FCC ID (PI)** and the artist, title, website and station messages in **Programme (RT)** when available. In the receiver, **F7** toggles station announcements and **F8** toggles programme text. PI has its own announcement setting. Until the US country code is confirmed, the station number is labelled **SIS ID (PI)**.
+
+**F5** reads reception quality. **F6** opens a report that stays unchanged as you read. Both work in the **X** dialogue too. Use Up and Down to read the meters. Kiwi RF is the server reading in dBm. I/Q RMS and peak levels are in dBFS after gain. Higher estimated pilot SNR and MER are better. Lower error vector magnitude (EVM) and estimated pre-correction BER are better. L and U denote the lower and upper sidebands. Missing measurements are unknown.
+
+PCI P1, SIS CRC-12 and RS P1 count valid blocks against all checked blocks since RF synchronisation. RS P1 (B) counts corrected bytes. HDC CRC-8 shows valid, damaged and missing packets. HDC PCM shows the proportion of frames yielding audio. The core, enhancement and total rates count valid audio payload over up to 64 frames (2.97 s). Losses reduce the rates.
+
+If you see a station name but hear no sound, check **P1** synchronisation. P1 carries the data for base audio. A single MA1 sideband carries half the coded bits, leaving less margin for error correction. To compare the two sidebands, use **SNR P1** and **MER** and check how many **HDC PCM** frames yield audio.
+
+HDC mode 2 (0010) allows a core up to 20 kbit/s and an optional enhancement up to 16 kbit/s in MA1 or 20 kbit/s in MA3. SBR restores high frequencies. PS in the codec details means Parametric Stereo. HDC uses AAC tools.
+
+SIS can identify the station when the signal is too weak for audio. After loss of sync the last station name can remain for ten seconds, marked as the last reading. Retuning clears it. Automatic selection usually tests a detected sideband for up to 14 seconds, or up to 25 seconds with stable training symbols but no name or while recording I/Q.
+
+**Shift+R** starts or stops I/Q capture in either window, even before lock. Each retune starts a new WAV named after the actual Kiwi centre frequency. I is on the left and Q on the right. After a quick sweep, recording allows up to 15 s per sideband without pilots. Allow about a minute for both sidebands. Manual retuning or changing mode stops capture. **R** records audio independently.
 
 ## 6. DRM digital radio
 
@@ -238,7 +291,7 @@ You can read and copy the latest configuration in **Multiplex and service parame
 
 While DRM is running, Tab to **DRM meters** in the receiver or the services window. Up and Down choose a measurement, starting with SNR, MER and WMER MSC. The selected row stays in place as the value and description change. A missing measurement shows “No data”. **View → KiwiSDR fields → Show KiwiSDR connection status** controls the separate status field. Studio remembers this setting.
 
-SNR is followed by a grade from 1 to 8 and an estimated threshold for the current signal. For mode B, 10 kHz, 64-QAM and protection B level 1, 22.2 dB rates 6/8 (“Good”) against a 15.9 dB reference for a channel without fading. Short-wave fading and interference can raise the SNR needed. Without valid SDC, Studio gives a range of thresholds and assigns a grade only if all possible protection levels give the same result.
+**SNR** is the signal-to-noise ratio. Studio shows a grade from 1 to 8 and estimates the threshold for the current modulation, bandwidth and protection level. Fading and interference can raise the SNR needed for continuous audio. Without valid SDC data, Studio shows a range of thresholds and gives a grade only if every possible protection level gives the same result.
 
 **IF level** measures the demodulator input relative to digital full scale. Higher grades mean a stronger input. At 8/8 there is at most 1 dB of headroom. **MER** and **WMER MSC** measure how closely received constellation points match their ideal positions. Here 8/8 means the smallest error. **IF DC** gives the signal centre in the IF path. Local Dream also shows the offset from its nominal 6000 Hz.
 
@@ -262,9 +315,9 @@ Start with the default settings. A separate Polish reference, `drm-ustawienia.md
 
 During playback press **R** to start recording and again to stop. The command is also under Tools. FM-DX saves the incoming MP3 frames or PCM as WAV. Muting, adjusting volume or changing the output device affects monitoring. Recording works without a server recording plug-in and with tuning locked.
 
-Use **Tools → Options → Recording → Choose folder** to change the default Music folder. A filename such as recording_101.150_20261120T183025Z.mp3 gives the frequency in MHz and UTC start time. On FM-DX, retuning continues in the same recording. R, stopping playback, disconnecting or closing the receiver finishes the file.
+Studio saves recordings in Music by default. To choose another folder, use **Tools → Options → Recording → Choose folder**. FM-DX filenames include the frequency in MHz and the UTC start time. Retuning continues in the same file. Pressing **R**, stopping playback, disconnecting or closing the receiver finishes the file.
 
-**R** or **Record WAV** starts recording. Press R again to finish. In IQ mode the WAV stores 16-bit PCM with I on the left and Q on the right. The speakers play the same stereo I/Q by default, including when listening to SSB through a wide filter. In either DRM mode R records programme audio. Choose the recording folder in **Options → Recording**. The default is Music. A change of stream type closes the current file.
+On KiwiSDR, **R** or **Record WAV** records programme audio in analogue modes, DRM and HD Radio. In IQ mode, the WAV contains the original 16-bit samples with I on the left and Q on the right. By default, you hear the same pair of signals. Section 7.6 describes the other monitoring options. Changing the stream type closes the current file.
 
 ### 7.3. Recording I/Q in DRM
 
@@ -292,9 +345,9 @@ Tab between sliders. Arrows move one step, Page Up/Down ten and Home/End to the 
 
 ### 7.6. Local AM noise reduction
 
-**The AM noise filter takes practice to set up.** Its effectiveness depends on the interference and the strength of the station. Too much reduction can cut off word endings or give speech a metallic sound. Start with the defaults, change one setting at a time and use **Shift+N** to compare the same voice in AM or synchronous AM. If speech becomes harder to follow, ease off the reduction.
+To compare filtered and unfiltered speech on the same station, press **Shift+N** in AM or synchronous AM. Start with the defaults and adjust one setting at a time. If words lose their endings or voices sound metallic, reduce the strength.
 
-**Shift+N** switches the filter on your Kiwi channel. Under **Tools → Options → AM noise reduction** it starts off in a new profile. It works in AM, wide and narrow AM, SAM, SAL, SAU, SAS and QAM. In stereo the two channels are processed separately.
+**Shift+N** toggles the local filter in the Kiwi receiver. Under **Tools → Options → AM noise reduction** it starts off in a new profile. It works in AM, wide and narrow AM, SAM, SAL, SAU, SAS and QAM. In stereo the two channels are processed separately.
 
 In **IQ monitoring** choose direct stereo I/Q (default), a local AM envelope detector, or stereo I/Q with the filter off and AM with it on. The last setting lets Shift+N switch between raw stereo and filtered AM. Choose the AM detector to keep the same detector on both sides of the comparison. IQ WAV files always contain the original sample pairs. Ordinary AM/SAM recordings take audio before the local filter.
 
@@ -316,9 +369,13 @@ In **Ctrl+U** and Favourites, an address without a scheme uses HTTP. You can ent
 
 In the **KiwiSDR waiting room**, press **Enter** on **Enter queue**. Use **Tab** to check your position under **Queue status**. Playback starts automatically when the server assigns you a channel. **Exit queue** keeps the waiting room open. **Esc** returns to the receiver list.
 
-The time limit filter only concerns listening time. You can also filter for free channels and API access. A receiver can check the limit for external clients after audio starts and send `too_busy`. If several addresses under `proxy.kiwisdr.com` fail, try a different domain.
+No advertised time limit refers to listening time. An initial `too_busy` usually means the Kiwi could not allocate a channel. After about ten seconds the receiver may stop audio because of the application limit `ext_api`. A browser may still work. The number after `too_busy=` depends on the reason and does not indicate free places.
 
-Studio automatically recognises some Kiwi gateways with a different audio path. For Radiorubka, enter `https://sdr.radiorubka.org` in **Ctrl+U**. Tuning and mode selection work as usual. Server DRM depends on the receiver.
+If the SND WebSocket opens without data, Studio has connected but has yet to receive a response from Kiwi. Choose **Check status** to review the latest figures. The total includes browser users, so it cannot tell you exactly how many channels are free for applications. If necessary, choose another receiver.
+
+Keep the address and port listed for a public KiwiSDR. Studio checks redirects automatically. If a Kiwi proxy does not respond, Studio can check the same receiver via the other proxy. With a saved password it keeps the original address. Error **12002** with `/status` means the request for receiver status timed out. Studio has not taken an audio channel at this point.
+
+
 
 ### 8.2. FM-DX tuning is locked
 
@@ -328,7 +385,7 @@ If you have the password, press **Ctrl+B**, check the displayed receiver address
 
 ### 8.3. No sound or broken audio
 
-Check **F6**, mute (**M**) and the output device (**Alt+D**). For interruptions try **F12**. In DRM check the selected service with **X**. For local DRM extract the whole `drm` folder.
+Check **F6**, mute (**M**) and the output device (**Alt+D**). For interruptions try **F12**. In DRM check the selected service with **X**. For local DRM extract the whole `drm` folder. For HD Radio, check that `hd/KiwiHd.exe` is present and that the meters in **X** show decoded audio. A station name alone only confirms reception of identification data.
 
 ### 8.4. Missing speech or fields
 
@@ -353,14 +410,15 @@ Try **F3** after connecting, then **F2** for automatic announcements. Check the 
 
 - **F1** — help, then 1–9 for chapters.
 - **F3** — frequency and PS.
-- **F4** — PI, RT or DRM service.
-- **F5** — reception settings.
+- **F4** — PI and RadioText, DRM service or HD Radio programme details.
+- **F5** — reception settings or HD Radio quality.
 - **F6** — report.
 
 ### 9.3. Receiver shortcuts
 
+- **Shift+H** selects HD Radio on Kiwi. **X** opens programmes and meters, **F4** reads details and **A** returns to AM. **F5** reads quality, **F6** opens a report and **Shift+R** records I/Q.
 - **FM-DX** — A for aerial, S for mono or automatic stereo, N for noise reduction, Ctrl+I for logging.
-- **KiwiSDR** — A for AM, S for SAM, L for LSB, U for USB, Shift+N for AM noise reduction.
+- **KiwiSDR** — A for AM, S for SAM, Shift+S for synchronous modes, W to reset the PLL, L for LSB, U for USB, Shift+T for Auto Notch, Shift+N for AM noise reduction.
 - **DRM** — D for server, Shift+D for local, X for services, Ctrl+1 to Ctrl+4 to select a service, Shift+R for I/Q recording.
 
 ## Credits

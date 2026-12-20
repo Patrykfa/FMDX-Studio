@@ -1,14 +1,25 @@
-# FMDX Studio 0.5.10. Ustawienia lokalnego dekodera DRM
+# FMDX Studio 0.6 beta 1. Ustawienia lokalnego dekodera DRM
 
-Ten dodatek przyda się, gdy odbierasz DRM przez **Shift+D** i chcesz porównać ustawienia przy słabym sygnale. W zwykłym odsłuchu pozostaw wartości domyślne. Zmiany dotyczą dekodera na komputerze. Klawisz **D** wybiera dekoder na serwerze, który ma własne ustawienia.
+Ten dodatek opisuje 24 ustawienia dekodera uruchamianego przez **Shift+D**. Wszystkie mają wartości domyślne. Jeśli odbiór jest stabilny, możesz przy nich pozostać. Dekoder serwera uruchamiany przez **D** korzysta z osobnych ustawień.
+
+## Od czego zacząć
+
+Otwórz **Usługi i dane DRM** klawiszem **X**. Sprawdź, czy wybrana usługa zawiera dźwięk. Na liście mierników odczytaj wskazania **FAC**, **SDC** i **MSC**. Szczegółowy opis mierników znajdziesz w rozdziale 6 [instrukcji](instrukcja.md).
+
+- Przy utracie FAC i długim oczekiwaniu na powrót sygnału zacznij od `ResyncHoldSeconds`.
+- Jeśli nazwa stacji pozostaje widoczna, ale odbiór jest przerywany, zajrzyj do ustawień synchronizacji i korekcji błędów od `FirstPeakTiming` do `MscIterations`.
+- Gdy słychać zniekształcone fragmenty audycji, sprawdź próg `MinHcrPercent` i limit `MaxPartialFrames`.
+- Jeśli w przerwach słychać powtórzenia, sprawdź `MaxMissingFrames` i `ConcealMethod`.
 
 ## Jak zmienić ustawienie i cofnąć zmianę
 
-1. Sprawdź przez **X**, czy wybrana usługa zawiera dźwięk. Przy zaniku obserwuj FAC, SDC i MSC. Znaczenie wskaźników znajdziesz w rozdziale 6 [instrukcji](instrukcja.md).
-2. Zamknij Studio. W Eksploratorze plików naciśnij **Alt+D**, wpisz `%APPDATA%\FMDX Studio` i naciśnij **Enter**.
-3. Zrób kopię `studio.ini`. Otwórz oryginał w Notatniku i wyszukaj `[ExperimentalDRM]`. W tej sekcji zmień jedną wartość po znaku równości, np. `FirstPeakTiming=1`. Używaj liczb całkowitych bez jednostek.
-4. Zapisz plik, otwórz Studio i uruchom lokalny DRM przez **Shift+D**. Porównaj zrozumiałość audycji, liczbę przerw i czas powrotu dźwięku po zaniku. Warunki odbioru radiowego mogą zmieniać się w trakcie próby.
-5. Aby wycofać zmianę, zamknij Studio i wpisz poprzednią wartość. W razie pomyłki możesz odtworzyć własną kopię pliku. Błędna liczba albo wartość spoza zakresu powoduje użycie wartości domyślnej danego parametru.
+1. Zamknij Studio. W Eksploratorze plików naciśnij **Alt+D**, wpisz `%APPDATA%\FMDX Studio` i naciśnij **Enter**.
+2. Zrób kopię pliku `studio.ini`. Otwórz oryginał w Notatniku. Naciśnij **Ctrl+F** i wyszukaj `[ExperimentalDRM]`.
+3. Zmień jedną wartość po znaku równości, np. `FirstPeakTiming=1`. Wpisuj liczby całkowite bez jednostek. Zapisz plik przez **Ctrl+S**.
+4. Uruchom Studio i wybierz **Shift+D**. Porównaj zrozumiałość audycji, liczbę przerw i czas powrotu dźwięku po zaniku. Pamiętaj, że w trakcie odsłuchu warunki radiowe mogą się zmieniać.
+5. Aby wycofać zmianę, zamknij Studio i wpisz poprzednią wartość. Możesz też przywrócić swoją kopię pliku.
+
+Przy uruchomieniu Studio uzupełnia brakujące klucze wartościami domyślnymi. Błędna liczba albo wartość spoza zakresu powoduje użycie domyślnej wartości danego parametru.
 
 ## Gdy sygnał znika albo długo wraca
 
@@ -28,7 +39,7 @@ Domyślnie 0, zakres 0–24000 Hz. Przy 0 dekoder sam szuka środka i po zaniku 
 
 ### AcquisitionWindowHz
 
-Domyślnie 0, zakres 0–24000 Hz. Zero pozostawia dobór okna automatowi. Wartość dodatnia określa pełną szerokość okna. Dla 1500 Hz jest to do 750 Hz z każdej strony środka. Za wąskie okno może uniemożliwić znalezienie emisji.
+Domyślnie 0, zakres 0–24000 Hz. Przy 0 dekoder sam dobiera okno. Wartość dodatnia określa pełną szerokość okna. Dla 1500 Hz jest to do 750 Hz z każdej strony środka. Za wąskie okno może uniemożliwić znalezienie emisji.
 
 ### AcquisitionUpdateMs
 
@@ -64,7 +75,7 @@ Domyślnie 20, zakres 1–100%. Określa, jaką część zakodowanych linii widm
 
 ### MinLowBandHcrPercent
 
-Domyślnie 0, zakres 0–100%. Dodatni próg wymaga również odpowiedniego pokrycia zakodowanego pasma poniżej 2 kHz i włącza odzyskiwanie niezależnych słów HCR. Przy 0 dodatkowe wymaganie dla dołu pasma jest wyłączone.
+Domyślnie 0, zakres 0–100%. Dodatni próg wymaga również odpowiedniego pokrycia zakodowanego pasma poniżej 2 kHz i włącza odzyskiwanie niezależnych słów HCR. Przy 0 dodatkowe wymaganie dla dolnej części pasma jest wyłączone.
 
 ### HcrIndependentSetRecovery
 

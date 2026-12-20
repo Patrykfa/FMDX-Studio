@@ -1,4 +1,4 @@
-# FMDX Studio 0.5.10. Uživatelská příručka
+# FMDX Studio 0.6 beta 1. Uživatelská příručka
 
 FMDX Studio umožňuje poslouchat internetové přijímače FM-DX a KiwiSDR a ovládat je z klávesnice. Pro 64bitové Windows 10 nebo 11 můžete použít vydání x64, pro 32bitové Windows zvolte x86. Rozbalte celý archiv a spusťte FMDXStudio.exe.
 
@@ -19,6 +19,8 @@ V nápovědě **F1** přejdete číslicí **1–9** na kapitolu. **Ctrl+Home** v
 - [9. Klávesové zkratky](#9-klávesové-zkratky)
 
 ## 1. První poslech
+
+Ověřte, že vedle souboru `FMDXStudio.exe` jsou složky `hd` a `drm`. Studio je potřebuje k příjmu HD Radio a místnímu dekódování DRM.
 
 ### 1.1. První poslech na FM-DX
 
@@ -52,8 +54,8 @@ V nabídce **Zobrazení → Pole FM-DX** nebo **Pole KiwiSDR** zvolte zobrazená
 ### 2.2. Čtení na vyžádání
 
 - **F3** přečte aktuální kmitočet a u FM-DX také PS, pokud je stanice vysílá. Rozepsaný kmitočet nejprve potvrďte Enterem.
-- **F4** u FM-DX přečte PI a RadioText. V obou režimech DRM ohlásí název vybrané služby a její datový tok v kbit/s, pokud ho dekodér zná.
-- **F5** ohlásí pásmo, šířku filtru, anténu a mono/stereo. U Kiwi ohlásí druh provozu, například AM, SAM nebo USB.
+- **F4** u FM-DX přečte PI a RadioText. V obou režimech DRM ohlásí název vybrané služby a její datový tok v kbit/s, pokud ho dekodér zná. V HD Radio přečte údaje o programu včetně interpreta a názvu skladby, pokud je stanice vysílá.
+- **F5** ohlásí pásmo, šířku filtru, anténu a mono/stereo. U Kiwi ohlásí druh provozu, například AM, SAM nebo USB. V HD Radio ohlásí kvalitu příjmu.
 
 Nechte kurzor v poli RDS a sledujte změny na braillském řádku. Víceřádkovým textem procházíte šipkami a výběr kopírujete přes Ctrl+C. V PS, PI a RT šipka dolů na posledním řádku při zapnuté řeči přečte aktuální hodnotu. Měřidla se obnovují asi po půl sekundě i v právě vybraném poli. **F6** pořídí neměnný přehled s tlačítkem pro zkopírování RDS.
 
@@ -66,9 +68,9 @@ Nový stav uslyšíte ihned. Najdete jej také v nabídce **Zobrazení** a v mo�
 
 V možnostech automatického hlášení zvolte automatiku, SAPI, NVDA, JAWS nebo vypnutí řeči Studia. U vynuceného SAPI vyberte nainstalovaný hlas, rychlost, výšku a hlasitost. Můžete zapnout libovolná z 20 polí. Patří sem kmitočet, PS, PI, RT, šířka filtru, anténa, režim příjmu, hlasitost, síla signálu, ACI, CCI, aktuální šířka pásma, počet posluchačů, vysílač, obě skupiny údajů RDS, iMS, EQ, stav spojení a deemfáze Kiwi. iMS a EQ mají samostatné volby. V novém profilu jsou všechna automatická hlášení polí vypnutá. Braillský řádek přijímá údaje průběžně. Řeč chvíli čeká na další části PS nebo textu a pak hlášení zařadí do fronty.
 
-Volba **Vysílač** přečte hlavní shodu v jazyce Studia, například „BBC Radio 1, výkon 10 kW, Hereford, vzdálenost 34 km, 295 stupňů“. Chybějící údaje přeskočí. Úplné údaje a ostatní shody jsou v poli vysílače a v F6.
+Zapnete-li hlášení **Vysílač**, Studio přečte v jazyce rozhraní nejpravděpodobnější shodu. Uvede dostupné údaje o stanici, výkonu, stanovišti, vzdálenosti a směru. Všechny shody najdete v poli vysílače a v přehledu **F6**.
 
-Po připojení sbírá Studio údaje asi 0,65–1,5 s. Za oznámením o spojení následují dostupná zaškrtnutá pole, nejprve samotný kmitočet s jednotkou. Před krátkým názvem stanice zazní „PS“, například „PS BBC R1“. Později přijatý RadioText se přečte po sestavení. Stav připojení obsahuje i stav přehrávání. Chyby zvuku se hlásí.
+Po připojení sbírá Studio údaje asi 0,65–1,5 s. Za oznámením o spojení následují dostupná zaškrtnutá pole, nejprve samotný kmitočet s jednotkou. Před krátkým názvem stanice zazní „PS“. Později přijatý RadioText se přečte po sestavení. Stav připojení obsahuje i stav přehrávání. Chyby zvuku se hlásí.
 
 ### 2.4. Jazyk a spuštění
 
@@ -90,7 +92,11 @@ Filtr **20,25 kHz I/Q** vybere přijímače označované jako „20 kHz“. Dal�
 
 RX-TX uvádí polohy podle vlastního seznamu. Prázdný výsledek znamená, že žádný záznam neodpovídá zemi a hledanému textu. Vybraný KiwiSDR nebo kompatibilní Web-888 Studio prověří po stisku **Připojit**. **status=private** znamená, že provozovatel vypnul zveřejnění v oficiálním katalogu. Studio přesto požádá o zvukový kanál. Přijímač může požadovat heslo, mít obsazeno nebo omezovat dobu poslechu. Obnovením načtete katalog znovu.
 
-Zadáte-li na začátek hledaného výrazu minus, odpovídající položky se skryjí. Pokud přijímače za stejným proxy serverem nereagují, zadejte například `-proxy.kiwisdr.com`. Ostatní filtry zůstanou v platnosti.
+V celosvětovém katalogu volba **Méně uživatelů než kanálů API** (**Alt+M**) vybere přijímače s volným kanálem a celkovým počtem uživatelů nižším než limit pro aplikace. Lze ji spojit s filtrem časového limitu. Protože se počítají i prohlížeče, mohou některé dostupné přijímače chybět.
+
+V katalogu nebo oblíbených položkách stiskněte na vybraném Kiwi **Shift+F10** a zvolte **Zjistit stav**. Studio načte `/status` bez obsazení zvukového kanálu. Šipkami si přečtete aktuální počet uživatelů, limit API a údaje o časovém limitu. **Esc** vás vrátí do seznamu.
+
+Chcete-li skrýt položky s určitým názvem nebo částí adresy, napište těsně před hledaný text znaménko minus. Ostatní filtry zůstanou v platnosti.
 
 ### 3.3. Sloupce a řazení
 
@@ -135,9 +141,9 @@ V poli kmitočtu zadejte hodnotu a stiskněte **Enter**. Studio ji celou označ�
 
 Údaje se obnoví, až změnu potvrdí tuner, také když přeladí jiný posluchač. Chybí-li potvrzení asi 2,5 s, Studio to uvede ve stavu připojení.
 
-Lze zapnout samotný iMS, samotný EQ, oba nebo žádný. Tuner přijímá obě nastavení v jediném povelu. Q zachová známý stav EQ a W stav iMS. Jestliže přijímač sám změní i druhý filtr, Studio jednou zopakuje zvolenou dvojici. Pokud například vypnutí iMS nechtěně zapne předtím vypnutý EQ, Studio znovu požádá o vypnutí obou. Při neúspěchu oznámí nepotvrzenou kombinaci a poslední známé stavy. Výsledek najdete i ve stavu připojení.
+Můžete zapnout iMS, EQ, oba filtry nebo oba vypnout. **Q** zachová nastavení EQ a **W** nastavení iMS. Přijímač dostává obě nastavení současně. Pokud změní i druhý filtr, Studio volbu jednou zopakuje. Jestliže ji přijímač nepotvrdí, Studio ohlásí poslední známý stav obou filtrů a zobrazí ho ve stavu připojení.
 
-Některé přijímače, například HDX Poznań, hlásí neznámý stav. Pokud jste v této relaci druhý filtr ještě nenastavili, Q nebo W nabídne výběr obou filtrů. Šipkami vyberte oba vypnuté, pouze iMS, pouze EQ nebo oba zapnuté. Enter volbu odešle, Esc dialog zavře. Jsou-li neznámé oba stavy, Q předvolí iMS a W EQ. Dokud spojení trvá, další stisky vycházejí z vaší volby, pokud tuner dál nehlásí jednoznačný stav. Zaškrtnutí nabídky však vychází z hlášení tuneru. Samotné připojení nastavení nemění.
+Některé přijímače hlásí neznámý stav. Pokud jste v této relaci druhý filtr ještě nenastavili, Q nebo W nabídne výběr obou filtrů. Šipkami vyberte oba vypnuté, pouze iMS, pouze EQ nebo oba zapnuté. Enter volbu odešle, Esc dialog zavře. Jsou-li neznámé oba stavy, Q předvolí iMS a W EQ. Dokud spojení trvá, další stisky vycházejí z vaší volby, pokud tuner dál nehlásí jednoznačný stav. Zaškrtnutí nabídky však vychází z hlášení tuneru. Samotné připojení nastavení nemění.
 
 U přijímačů TEF668x s rozpoznaným firmwarem lze na dlouhých, středních a krátkých vlnách vybrat šířku filtru 3, 4, 6 nebo 8 kHz. Po přeladění na OIRT nebo FM se vrátí filtry pro FM. Pokud server pouze hlásí aktuální šířku, u hodnoty je uvedeno „jen pro čtení“.
 
@@ -205,13 +211,60 @@ Režim příjmu vyberte ze seznamu nebo klávesou. Dolní a horní mez filtru se
 - **S** zapne synchronní AM. **Shift+S** postupně vybírá SAM, SAL (dolní postranní pásmo), SAU (horní), SAS (stereo) a QAM (C-QUAM stereo). **W** v těchto režimech obnoví závěs PLL.
 - **P** zužuje filtr, **Shift+P** jej rozšiřuje.
 
+**Při stálém pískání** stiskněte **Shift+T** nebo zvolte **Nástroje → Auto Notch (KiwiSDR)**. Studio místně potlačí trvalé tóny v běžné, široké a úzké AM, SAM, SAL, SAU, USB a LSB. Nahrávka zachová původní zvuk. Filtr je ve výchozím stavu vypnutý a funguje nezávisle na potlačení šumu AM (**Shift+N**). V CW, NBFM, stereu, I/Q a digitálních režimech se nepoužívá. Může zeslabit i dlouhé hudební tóny. Pro porovnání stiskněte znovu **Shift+T**.
+
+V nabídce **Nástroje → Možnosti → Pokročilé** přejděte tabulátorem do skupiny **Pokročilá nastavení KiwiSDR**. Najdete zde **Místní Auto Notch (Shift+T)**, synchronní AM a automatické řízení zisku (AGC). Změny potvrďte tlačítkem **OK**. Chcete-li se vrátit k původním hodnotám, stiskněte tlačítko **Obnovit výchozí nastavení KiwiSDR** a potvrďte **OK**.
+
+- **Rychlost PLL v SAM** určuje, jak rychle smyčka sleduje nosnou. Začněte výchozí střední rychlostí. Pro slabou, stabilní nosnou zkuste **DX**. Rychlá smyčka reaguje na změny dříve. Klávesou **W** v přijímači znovu spustíte synchronizaci.
+- **Potlačení pásma v SAM** platí pro SAM. Pokud slyšíte rušení na jedné straně nosné, vyberte pásmo, které chcete potlačit. Ve výchozím stavu se nepotlačuje žádné.
+- **Kompenzace úniků** pomáhá vyrovnat kolísání signálu. **Blokování DC složky** odstraňuje stejnosměrnou složku. Obě volby jsou ve výchozím stavu vypnuté.
+
+Synchronní demodulaci provádí přijímač KiwiSDR. Změny těchto nastavení proto uslyšíte i v záznamu pořízeném klávesou **Kompenzace úniků**.
+
 ### 5.3. Zesílení, komprese a deemfáze
 
-- **Minus** sníží práh AGC o 1 dB, **rovnítko** jej zvýší. V IQ a místním DRM přejděte Tabulátorem na zesílení I/Q. Výchozí je automatické řízení AGC. Vyberte pevné zesílení 0–120 dB a dolaďte je minusem a rovnítkem po 1 dB. Home na seznamu obnoví AGC. Minus na začátku pole dolní meze filtru zadává zápornou hodnotu.
+- **Minus** sníží práh AGC o 1 dB, **rovnítko** jej zvýší. V poli prahu AGC klávesa **Page Up** sníží práh o 6 dB a **Page Down** jej zvýší o 6 dB. Šipky mění práh po 1 dB v rozsahu od −130 do 0 dB.
+
+Ve skupině **Pokročilá nastavení KiwiSDR** nastavíte, jak zisk reaguje na kolísání signálu.
+
+- **Přidržení AGC (Hang)** po silném signálu krátce podrží zisk. Tím může omezit nárůst šumu mezi slovy. Ve výchozím stavu je vypnuté.
+- **Sklon AGC** určuje, jak se mění výstupní úroveň při růstu signálu nad prahem. Rozsah je 0–10, výchozí hodnota 6.
+- **Doba návratu AGC** určuje, jak rychle se po zeslábnutí signálu obnoví zisk. Delší doba znamená menší kolísání hlasitosti. Rozsah je 20–5000 ms, výchozí hodnota 1000 ms.
+
+V IQ, místním DRM a HD Radio přejděte tabulátorem na zesílení I/Q. Výchozí je automatické řízení AGC. Vyberte pevné zesílení 0–120 dB a dolaďte je minusem a rovnítkem po 1 dB. **Home** na seznamu obnoví AGC. Minus na začátku pole dolní meze filtru zadává zápornou hodnotu.
+
 - **C** přepíná kompresi monofonního přenosu. Stereo a I/Q se přenášejí v plném rozlišení.
 - **/** (klávesa lomítka vedle tečky) mění deemfázi vašeho kanálu. V AM, monofonních režimech SAM/SAL/SAU, SSB a CW postupně volí vypnuto, 75 µs a 50 µs. V NBFM volí vypnuto, s útlumem hloubek nebo se zachováním hloubek (+LF). Stejné volby najdete v seznamu. Pro NBFM a ostatní monofonní režimy se ukládají zvlášť.
 
-Při zapnuté řeči lomítko ihned ohlásí vybranou deemfázi. V automatických hlášeních si ji můžete vyžádat i po připojení nebo změně režimu. Je také v přehledu F6. Od KiwiSDR 1.577 filtr pracuje na přijímači a ovlivní i monofonní WAV. V IQ, obou režimech DRM, SAS a QAM Studio ohlásí, že deemfáze není k dispozici.
+Při zapnuté řeči lomítko ihned ohlásí vybranou deemfázi. V automatických hlášeních si ji můžete vyžádat i po připojení nebo změně režimu. Je také v přehledu F6. Od KiwiSDR 1.577 filtr pracuje na přijímači a ovlivní i monofonní WAV. V IQ, obou režimech DRM, HD Radio, SAS a QAM Studio ohlásí, že deemfáze není k dispozici.
+
+### 5.4. HD Radio na AM
+
+**Podpora HD Radio je ve velmi rané fázi ověřování koncepce.** I když se zobrazí název stanice, zvuk může vypadávat nebo zcela chybět. Uvítáme [vaše zkušenosti a připomínky](https://github.com/Patrykfa/FMDX-Studio/issues).
+
+Nalaďte frekvenci stanice a stiskněte **Shift+H**. Studio zkontroluje střed pro MA3 a podle potřeby přeladí stejný kanál Kiwi na horní nebo dolní postranní pásmo MA1. Vyčkejte asi 15 sekund. Při hledání i ztrátě signálu uslyšíte ticho. Klávesou **A** v přijímači obnovíte AM na původní frekvenci.
+
+V kanálu I/Q 12 kHz může pro základní zvuk MA1 stačit jedno čisté postranní pásmo. V poli kmitočtu ponechte kmitočet stanice. Studio posune střed kanálu Kiwi o 10 kHz při šířce 12 kHz nebo o 7,5 kHz při šířce 20,25 kHz. Skutečné naladění Kiwi ukazují měřiče. Po výběru pásma potřebuje dekodér několik sekund nepřerušovaného příjmu, aby získal data P1.
+
+**X** otevře **Služby a data HD Radio**. Klávesou **Tab** přejdete ze seznamu programů na pole **Zvuková vrstva**, **Výběr signálu HD**, text stanice a měřiče. Šipkami nebo pomocí **Ctrl+1** až **Ctrl+8** vyberete program s dekódovaným zvukem. **F4** přečte údaje o pořadu včetně interpreta a názvu, pokud je stanice vysílá. **Esc** okno zavře. V přijímači **R** nahrává dekódovaný zvuk do WAV.
+
+Chcete-li zůstat na jednom pásmu, přejděte ze seznamu programů dvěma stisky **Tab** na **Výběr signálu HD**. Šipkami vyberte **MA1, horní postranní pásmo**, **MA1, dolní postranní pásmo** nebo **MA3, střed**. Možnosti mimo rozsah přijímače se nezobrazí. **Home** obnoví režim **Automatický**. Automatika se obnoví také po změně frekvence stanice nebo opuštění HD.
+
+Výchozí je základní vrstva. S I/Q 20,25 kHz můžete vyzkoušet volbu **Vylepšená, je-li dostupná** pro stejný program. Když dekódování další vrstvy selže, základní digitální zvuk pokračuje. HD2 je samostatný program. Text ukazuje aktivní vrstvu. Měřiče uvádějí naladění Kiwi, odchylku, chyby P1, pakety HDC a stav P3. Trénovací symboly ještě nezaručují zvuk.
+
+V přijímači i pod **X** je název stanice v poli **Stanice (PS)**, číslo FCC Facility ID v **FCC ID (PI)** a interpret, název skladby, web a zprávy stanice v **Pořad (RT)**, pokud je stanice vysílá. V přijímači **F7** přepíná hlášení stanice a **F8** text pořadu. PI má vlastní nastavení hlášení. Dokud se nepotvrdí kód země US, má číslo stanice označení **SIS ID (PI)**.
+
+**F5** přečte kvalitu příjmu. **F6** otevře zprávu, jejíž hodnoty se při čtení nemění. Obě klávesy fungují i pod **X**. Měřiče procházejte šipkami nahoru a dolů. Kiwi RF udává úroveň přijímače v dBm. RMS a špička I/Q se měří po zesílení v dBFS. Vyšší odhad SNR pilotů a MER je lepší. Nižší chyba vektoru EVM a odhad BER před korekcí jsou lepší. L a U označují dolní a horní postranní pásmo. Chybějící údaj neznamená nulu.
+
+PCI P1, SIS CRC-12 a RS P1 ukazují poměr platných bloků ke všem kontrolovaným od synchronizace. RS P1 (B) počítá opravené bajty. HDC CRC-8 rozlišuje platné, vadné a chybějící pakety. HDC PCM udává podíl rámců se zvukem. Rychlosti základní vrstvy, rozšíření a součet zahrnují platná zvuková data až za 64 rámců (2,97 s). Ztráty hodnoty snižují.
+
+Zobrazuje-li se název stanice bez zvuku, ověřte synchronizaci **P1**. Kanál P1 přenáší data základní zvukové vrstvy. Jedno postranní pásmo MA1 obsahuje polovinu kódovaných bitů, takže zbývá menší rezerva na opravu chyb. Při porovnávání pásem sledujte **SNR P1**, **MER** a podíl rámců s přehratelným zvukem v **HDC PCM**.
+
+Režim HDC 2 (0010) umožňuje základ do 20 kbit/s a volitelné rozšíření do 16 kbit/s v MA1 nebo 20 kbit/s v MA3. SBR obnovuje vysoké kmitočty. PS u kodeku znamená Parametric Stereo. HDC využívá nástroje AAC.
+
+Název stanice ze SIS se může objevit i při příliš slabém signálu pro zvuk. Po ztrátě synchronizace může poslední název zůstat až deset sekund s označením posledního příjmu. Přeladění ho vymaže. Automatika obvykle zkouší nalezené pásmo až 14 sekund, při stabilních tréninkových symbolech bez názvu nebo během záznamu I/Q až 25 sekund.
+
+**Shift+R** v obou oknech spustí či zastaví záznam I/Q i před synchronizací. Po přeladění vznikne nový WAV se skutečným středním kmitočtem Kiwi v názvu. I je vlevo a Q vpravo. Po rychlém průchodu čeká při záznamu na každém pásmu bez pilotů až 15 s. Pro obě pásma počítejte asi s minutou. Ruční přeladění nebo změna režimu záznam ukončí. **R** nahrává zvuk nezávisle.
 
 ## 6. Digitální rádio DRM
 
@@ -238,7 +291,7 @@ Pole **Journaline** obsahuje nadpis a text stránky. V seznamu odkazů vyberte p
 
 Při příjmu DRM přejděte Tabulátorem na **Měřiče DRM** v okně přijímače nebo služeb. Šipkami nahoru a dolů vybíráte měření počínaje SNR, MER a WMER MSC. Při změně hodnoty a popisu zůstává řádek vybraný. Chybějící údaj se označí jako nedostupný. V nabídce Zobrazení → Pole KiwiSDR můžete skrýt **Zobrazit stav připojení KiwiSDR**. Studio volbu uloží.
 
-Za hodnotou **SNR** je známka 1 až 8 a orientační práh pro přijatý signál. V režimu B s 10 kHz, 64-QAM a ochranou B úrovně 1 vychází 22,2 dB na 6/8 („dobrý“). Referenční práh je 15,9 dB v kanálu bez úniků. Na krátkých vlnách mohou úniky a rušení potřebný SNR zvýšit. Bez platného SDC se zobrazí rozmezí prahů a známka jen tehdy, vychází-li pro všechny možné úrovně ochrany stejně.
+**SNR** udává odstup signálu od šumu. Studio ukazuje známku od 1 do 8 a odhad prahu příjmu podle modulace, šířky pásma a úrovně ochrany. Při únicích a rušení může plynulý poslech vyžadovat vyšší SNR. Bez platných údajů SDC se zobrazí rozmezí prahů a známka jen tehdy, když vychází pro všechny možné úrovně ochrany stejně.
 
 **Úroveň mezifrekvence (IF)** ukazuje vstup demodulátoru vztažený k digitálnímu maximu. Vyšší stupeň znamená silnější signál, při 8/8 zbývá nejvýše 1 dB rezervy. MER a WMER MSC vyjadřují přesnost bodů konstelačního diagramu, při 8/8 je chyba nejmenší. IF DC udává střed signálu v mezifrekvenčním řetězci. Místní dekodér také vypíše odchylku od svých 6000 Hz.
 
@@ -262,9 +315,9 @@ Začněte s výchozími hodnotami. Všech 24 voleb místního DRM popisuje polsk
 
 Při poslechu spusťte záznam klávesou **R**, ukončete opět R. Povel je také v nabídce Nástroje. FM-DX uloží původní rámce MP3 nebo vzorky PCM do WAV podle streamu. Ztlumení, hlasitost a karta ovlivňují poslech. Můžete nahrávat i bez nahrávacího doplňku serveru a při zamčeném ladění.
 
-Složku vyberete v **Možnosti → Nahrávání**, výchozí je Hudba. Název jako recording_101.150_20261120T183025Z.mp3 obsahuje kmitočet v MHz a čas začátku v UTC. Přeladění FM-DX se nahraje do stejného souboru. Záznam ukončí R, zastavení přehrávání, odpojení nebo zavření přijímače.
+Nahrávky se ukládají do složky Hudba. Jinou složku vyberete v **Možnosti → Nahrávání**. Název souboru FM-DX obsahuje kmitočet v MHz a čas zahájení záznamu v UTC. Po přeladění pokračuje záznam do stejného souboru. Ukončíte ho klávesou **R**, zastavením přehrávání, odpojením nebo zavřením přijímače.
 
-**R** nebo tlačítko pro nahrávání WAV spustí záznam, druhé R ho ukončí. V IQ má 16bitový PCM WAV vlevo I a vpravo Q. Stejné stereo standardně slyšíte i z reproduktorů, například při poslechu SSB se širokým filtrem. V obou režimech DRM R zaznamená zvuk programu. Složku vyberte v **Možnosti → Nahrávání**, výchozí je Hudba. Změna typu streamu aktuální soubor uzavře.
+Na KiwiSDR nahrajete klávesou **R** nebo tlačítkem pro záznam WAV zvuk programu v analogových režimech, DRM a HD Radio. V režimu IQ se do souboru WAV ukládají původní 16bitové vzorky se složkou I vlevo a Q vpravo. Ve výchozím nastavení slyšíte stejnou dvojici signálů. Další možnosti poslechu popisuje oddíl 7.6. Změna typu datového toku aktuální soubor uzavře.
 
 ### 7.3. Záznam I/Q při příjmu DRM
 
@@ -292,9 +345,9 @@ Posuvníky procházíte Tabulátorem. Šipky mění hodnotu o jeden krok, Page U
 
 ### 7.6. Místní potlačení šumu AM
 
-**Nastavení filtru AM vyžaduje zkušenost.** Výsledek závisí na druhu rušení a síle stanice. Příliš silná redukce ukusuje konce slov a někdy dává hlasu kovový nádech. Začněte výchozími hodnotami, měňte jeden parametr po druhém a při řeči v AM nebo synchronní AM porovnávejte obě polohy **Shift+N**. Pokud řeči rozumíte hůř, uberte útlum.
+Chcete-li porovnat srozumitelnost řeči s filtrem a bez něj, stiskněte při příjmu AM nebo synchronní AM na stejné stanici **Shift+N**. Začněte výchozími hodnotami a měňte vždy jen jeden parametr. Pokud mizí konce slov nebo hlas zní kovově, snižte útlum.
 
-Shift+N zapne nebo vypne filtr. Nastavení je v **Nástroje → Možnosti → Potlačení šumu AM**. Na novém profilu je vypnutý. Zpracovává AM včetně široké a úzké a režimy SAM, SAL, SAU, SAS a QAM. Ve stereu má každý kanál vlastní zpracování.
+**Shift+N** zapne nebo vypne filtr. Nastavení je v **Nástroje → Možnosti → Potlačení šumu AM**. Na novém profilu je vypnutý. Zpracovává AM včetně široké a úzké a režimy SAM, SAL, SAU, SAS a QAM. Ve stereu má každý kanál vlastní zpracování.
 
 Pro poslech v režimu IQ lze vybrat přímo stereo I/Q (výchozí), místní obálkový detektor AM nebo stereo I/Q při vypnutém filtru a AM při zapnutém. Poslední volba dovolí přes Shift+N přepínat mezi původním stereem a odšuměnou AM. Při volbě detektoru zůstává detekce AM v obou polohách stejná. IQ WAV vždy obsahuje původní dvojice vzorků. V AM/SAM se WAV pořizuje před místním filtrem.
 
@@ -316,9 +369,13 @@ Adresa bez předpony v Ctrl+U i v oblíbených používá HTTP. Lze napsat také
 
 V okně **Čekárna KiwiSDR** stiskněte **Enter** na tlačítku **Zařadit se do fronty**. Pomocí **Tab** přejděte na **Stav fronty** a zjistěte své pořadí. Po přidělení kanálu začne přehrávání automaticky. Tlačítko **Opustit frontu** ponechá čekárnu otevřenou. **Esc** vás vrátí do seznamu přijímačů.
 
-Filtr bez časového limitu se týká délky poslechu. Můžete přidat filtry volných kanálů a přístupu přes API. Server může ověřit počet kanálů pro aplikace i po zahájení poslechu a poslat `too_busy`. Pokud nereaguje více adres pod `proxy.kiwisdr.com`, zkuste jinou doménu.
+Neohlášený časový limit se týká délky poslechu. Okamžité `too_busy` obvykle znamená, že Kiwi nemohl přidělit kanál. Asi po deseti sekundách může přijímač kvůli limitu aplikací `ext_api` poslech ukončit. Prohlížeč přitom může fungovat. Číslo za `too_busy=` závisí na důvodu odmítnutí a neudává počet volných míst.
 
-Studio automaticky rozpozná některé brány Kiwi s jinou cestou ke zvuku. Pro Radiorubku zadejte v **Ctrl+U** adresu `https://sdr.radiorubka.org`. Ladění a volba režimu fungují jako obvykle. Dostupnost DRM na serveru závisí na přijímači.
+Pokud se WebSocket SND otevře bez dat, Studio navázalo spojení, ale dosud nedostalo odpověď od Kiwi. Aktuální údaje získáte volbou **Zjistit stav**. Celkový počet zahrnuje i uživatele prohlížečů, takže z něj nelze určit přesný počet volných kanálů pro aplikace. V případě potřeby vyberte jiný přijímač.
+
+U veřejného KiwiSDR ponechte adresu a port z katalogu. Studio automaticky ověří přesměrování. Pokud proxy server Kiwi neodpoví, může Studio ověřit stejný přijímač přes druhý proxy server. S uloženým heslem zůstává u původní adresy. Chyba **12002** s údajem `/status` znamená, že vypršel čas na získání stavu přijímače. Studio v této fázi ještě neobsadilo zvukový kanál.
+
+
 
 ### 8.2. Ladění FM-DX je zamknuté
 
@@ -328,7 +385,7 @@ Máte-li heslo, stiskněte **Ctrl+B**, zkontrolujte adresu, zadejte heslo a potv
 
 ### 8.3. Zvuk chybí nebo vypadává
 
-Zkontrolujte **F6**, ztlumení (**M**) a zvukové zařízení (**Alt+D**). Při výpadcích zkuste **F12**. V DRM ověřte přes **X** vybranou službu. Pro místní DRM rozbalte celou složku `drm`.
+Zkontrolujte **F6**, ztlumení (**M**) a zvukové zařízení (**Alt+D**). Při výpadcích zkuste **F12**. V DRM ověřte přes **X** vybranou službu. Pro místní DRM rozbalte celou složku `drm`. U HD Radio ověřte, že máte soubor `hd/KiwiHd.exe` a že měřiče v okně **X** hlásí dekódovaný zvuk. Samotný název stanice potvrzuje jen příjem identifikačních údajů.
 
 ### 8.4. Chybějící řeč nebo pole
 
@@ -353,14 +410,15 @@ Po připojení zkuste **F3** a potom **F2** pro automatická hlášení. Zkontro
 
 - **F1** — nápověda, 1–9 pro kapitoly.
 - **F3** — kmitočet a PS.
-- **F4** — PI, RT nebo služba DRM.
-- **F5** — parametry příjmu.
+- **F4** — PI a RadioText, služba DRM nebo údaje o programu HD Radio.
+- **F5** — parametry příjmu nebo kvalita HD Radio.
 - **F6** — přehled.
 
 ### 9.3. Zkratky přijímače
 
+- **Shift+H** zapne HD Radio na Kiwi. **X** otevře programy a měřiče, **F4** čte údaje a **A** obnoví AM. **F5** čte kvalitu, **F6** otevře zprávu a **Shift+R** nahrává I/Q.
 - **FM-DX** — A pro anténu, S pro mono nebo automatické stereo, N pro potlačení šumu, Ctrl+I pro deník.
-- **KiwiSDR** — A pro AM, S pro SAM, L pro LSB, U pro USB, Shift+N pro potlačení šumu AM.
+- **KiwiSDR** — A pro AM, S pro SAM, Shift+S pro synchronní režimy, W pro reset PLL, L pro LSB, U pro USB, Shift+T pro Auto Notch, Shift+N pro potlačení šumu AM.
 - **DRM** — D na serveru, Shift+D místně, X pro služby, Ctrl+1 až Ctrl+4 pro výběr služby, Shift+R pro záznam I/Q.
 
 ## Autoři

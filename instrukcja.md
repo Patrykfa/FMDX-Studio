@@ -1,8 +1,11 @@
-# FMDX Studio 0.5.10. Instrukcja użytkownika
+# FMDX Studio 0.6 beta 1. Instrukcja użytkownika
 
-FMDX Studio pozwala słuchać radia przez odbiorniki podłączone do internetu. Wybierz **FM-DX**, jeśli interesuje Cię UKF, nazwa stacji i dane RDS. Wybierz **KiwiSDR**, jeśli chcesz mieć własny kanał do słuchania na falach długich, średnich lub krótkich. O tym, jakie stacje odbierzesz, decydują położenie i antena zdalnego odbiornika.
+W FMDX Studio słuchasz stacji odbieranych przez tuner podłączony do internetu. O tym, co usłyszysz, decydują położenie odbiornika, jego antena i warunki propagacji. W programie możesz korzystać z dwóch rodzajów odbiorników.
 
-W pomocy pod **F1** naciśnij cyfrę od **1** do **9**, aby przejść do rozdziału. **Ctrl+Home** wraca do spisu treści, a **Esc** zamyka pomoc. W pliku `instrukcja.html` możesz też przechodzić po nagłówkach i odsyłaczach czytnikiem ekranu.
+- **FM-DX** udostępnia wspólny tuner. Na UKF możesz czytać RDS, znaleźć częstotliwości alternatywne i zapisać stację w dzienniku.
+- **KiwiSDR** przydziela osobny kanał. Możesz słuchać m.in. stacji AM, łączności SSB oraz transmisji cyfrowych DRM i HD Radio na AM.
+
+W pomocy pod **F1** naciśnij cyfrę od **1** do **9**, aby przejść do rozdziału. **Ctrl+Home** wraca do spisu treści, a **Esc** zamyka pomoc. W pliku `instrukcja.html` możesz przechodzić po nagłówkach i odsyłaczach czytnikiem ekranu.
 
 **Spis treści**
 
@@ -18,9 +21,11 @@ W pomocy pod **F1** naciśnij cyfrę od **1** do **9**, aby przejść do rozdzia
 
 ## 1. Pierwszy odsłuch
 
-Do słuchania wystarczy komputer z Windows 10 lub 11, dostęp do internetu i wyjście dźwięku. W 64-bitowym Windows wybierz paczkę x64, w 32-bitowym x86. Rozpakuj cały ZIP do osobnego folderu. Pozostaw biblioteki DLL i folder `drm` obok `FMDXStudio.exe`.
+Program działa w Windows 10 i 11. Potrzebujesz dostępu do internetu i wyjścia dźwięku. W 64-bitowym Windows wybierz paczkę x64, w 32-bitowym x86.
 
-Uruchom `FMDXStudio.exe`. Przy pierwszym starcie okno jest puste. Naciśnij **Ctrl+O** i wykonaj jeden z dwóch opisanych niżej zestawów czynności. Jeśli znasz już adres odbiornika, użyj **Ctrl+U** zgodnie z rozdziałem 3.
+Rozpakuj cały ZIP do osobnego folderu. Pozostaw biblioteki DLL oraz foldery `drm` i `hd` obok `FMDXStudio.exe`. Uruchom ten plik. Przy pierwszym starcie okno jest puste.
+
+Naciśnij **Ctrl+O**, aby wybrać odbiornik z katalogu. Jeśli masz już adres odbiornika, użyj **Ctrl+U**. Sposób wpisywania adresu znajdziesz w rozdziale 3.4.
 
 ### 1.1. Stacja FM z wybranego kraju
 
@@ -32,9 +37,9 @@ Tuner FM-DX jest wspólny dla słuchaczy. Zmiana częstotliwości, anteny lub fi
 
 ### 1.2. Audycja AM na KiwiSDR
 
-1. W **Ctrl+O** wybierz **KiwiSDR**. W polu **Szukaj** możesz wpisać kraj lub miejscowość.
+1. W oknie **Wybierz serwer** zaznacz **KiwiSDR**. W polu **Szukaj** możesz wpisać kraj lub miejscowość.
 2. Przejdź klawiszem **Tab** do listy **Serwery KiwiSDR**. Wybierz odbiornik strzałkami i naciśnij **Enter**. Kiwi przydzieli Ci osobny kanał, jeśli jest wolny.
-3. Naciśnij **Ctrl+L**, wpisz częstotliwość w kHz, np. `6070` dla 6,070 MHz, i naciśnij **Enter**. To przykład zapisu. Wybierz częstotliwość czynną w miejscu odbioru.
+3. Naciśnij **Ctrl+L**, wpisz częstotliwość stacji w kHz i zatwierdź przez **Enter**. Jeśli częstotliwość podano w MHz, pomnóż ją przez 1000.
 4. Naciśnij **F5**, żeby sprawdzić tryb. Jeśli odbiornik pracuje w innej emisji, naciśnij **A**, aby przejść do AM. Klawiszem **F3** sprawdzisz częstotliwość.
 
 ### 1.3. Głośność, zatrzymanie i koniec pracy
@@ -56,9 +61,9 @@ W menu **Widok** otwórz **Pola FM-DX** lub **Pola KiwiSDR**. Odznacz pola, któ
 ### 2.2. Odczyt na żądanie
 
 - **F3** podaje częstotliwość. W FM-DX dodaje nazwę stacji, czyli PS, jeśli została odebrana.
-- **F4** podaje kod PI oraz RadioText w FM-DX. Przy odbiorze DRM odczytuje wybraną usługę i dostępną przepływność.
-- **F5** w FM-DX podaje pasmo, filtr, antenę oraz tryb mono lub stereo. W KiwiSDR podaje rodzaj emisji.
-- **F6** otwiera raport z chwili naciśnięcia klawisza. Odczyty w raporcie pozostają nieruchome. Czytaj strzałkami, zaznaczaj z Shiftem i kopiuj przez **Ctrl+C**. **Esc** wraca do odbiornika.
+- **F4** podaje kod PI oraz RadioText w FM-DX, wybraną usługę i dostępną przepływność w DRM lub dane programu w HD Radio.
+- **F5** w FM-DX podaje pasmo, filtr, antenę oraz tryb mono lub stereo. W KiwiSDR podaje rodzaj emisji, a w HD Radio odczytuje jakość odbioru.
+- **F6** otwiera raport z chwili naciśnięcia klawisza. Podczas czytania wartości pozostają stałe. Poruszaj się strzałkami, zaznaczaj tekst z klawiszem **Shift** i kopiuj przez **Ctrl+C**. **Esc** wraca do odbiornika.
 
 Na linijce brajlowskiej możesz śledzić aktualizowane pole, pozostawiając w nim kursor. W polach PI, PS i RT strzałka w dół na ostatnim wierszu wywołuje odczyt bieżącej wartości, jeśli działa mowa Studio.
 
@@ -74,27 +79,31 @@ Na karcie oznajmiania możesz niezależnie wybrać między innymi siłę sygnał
 
 W **Narzędzia → Opcje → Ogólne** wybierz język programu. Możesz też zaznaczyć **Połącz z ostatnim serwerem przy uruchomieniu**. Program przechowuje konfigurację i ulubione w folderze `%APPDATA%\FMDX Studio` bieżącego użytkownika Windows. Przy aktualizacji rozpakuj nowy komplet plików do osobnego folderu.
 
-**Pomoc → Instrukcja obsługi** lub **F1** otwiera pomoc w języku programu. Fokus trafia na początek tekstu. Czytaj strzałkami, a zaznaczony fragment kopiuj przez **Ctrl+C**. **Ctrl+End** przechodzi na koniec. W **Pomoc → O programie** sprawdzisz wersję i architekturę.
+**Pomoc → Instrukcja obsługi** lub **F1** otwiera pomoc w języku programu. Kursor znajduje się na początku tekstu. Czytaj strzałkami, a zaznaczony fragment kopiuj przez **Ctrl+C**. **Ctrl+End** przechodzi na koniec. W **Pomoc → O programie** sprawdzisz wersję i architekturę.
 
 ## 3. Wybór serwera i powrót do stacji
 
 ### 3.1. Katalog FM-DX
 
-W **Ctrl+O** wybierz **FM-DX**. Kraje można uporządkować alfabetycznie lub według liczby odbiorników. Opcja **Ukryj zablokowane i nieosiągalne** ogranicza również wyniki wyszukiwania. Jeśli znasz nazwę odbiornika, użyj przycisku **Szukaj**, wpisz jej fragment i przejdź klawiszem Tab do wyników ze wszystkich krajów.
+W oknie **Wybierz serwer** zaznacz **FM-DX**. Kraje można uporządkować alfabetycznie lub według liczby odbiorników. Opcja **Ukryj zablokowane i nieosiągalne** ogranicza również wyniki wyszukiwania. Jeśli znasz nazwę odbiornika, użyj przycisku **Szukaj**, wpisz jej fragment i przejdź klawiszem Tab do wyników ze wszystkich krajów.
 
 Na liście serwerów naciśnij **Shift+F10** lub klawisz Menu. Przed połączeniem możesz sprawdzić stan odbiornika, liczbę słuchaczy, częstotliwość, sygnał i RDS. W polu **Szczegóły serwera** znajdziesz opis i zakres strojenia, jeśli podał je operator.
 
 ### 3.2. Katalogi i filtry KiwiSDR
 
-W **Ctrl+O** wybierz **KiwiSDR**. W polskiej wersji **Alt+I** wybiera KiwiSDR, a **Alt+K** przenosi do pola **Katalog**.
+W oknie **Wybierz serwer** zaznacz **KiwiSDR**. W polskiej wersji **Alt+I** wybiera KiwiSDR, a **Alt+K** przenosi do pola **Katalog**.
 
-- **KiwiSDR — świat** korzysta z katalogu AetherSDR. Na początek zaznacz **Tylko wolne odbiorniki** i **Tylko z dostępem przez API**. Ten drugi filtr wybiera odbiorniki, które zgłaszają obsługę aplikacji.
-- **Tylko bez limitu czasu** pomija także wpisy bez danych o limitach. **Tylko 20,25 kHz I/Q** przydaje się przy szerokich emisjach. W polskim interfejsie te opcje przełączysz odpowiednio przez **Alt+L** i **Alt+2**.
-- **RX-TX — wszystkie kraje** to drugi wykaz. Po pobraniu listy możesz wybrać jeden kraj. Widok wszystkich krajów obejmuje również wpisy bez lokalizacji. Odbiornik oznaczony `status=private` może mieć wyłączone publikowanie w oficjalnym katalogu. O dostępie do kanału decyduje operator.
+**KiwiSDR — świat** korzysta z wykazu AetherSDR. Na początek zaznacz **Tylko wolne odbiorniki** i **Tylko z dostępem przez API**. Drugi filtr wybiera odbiorniki, których operator dopuszcza połączenia z aplikacji. Możesz też zawęzić listę.
 
-W polu **Szukaj** wpisz część nazwy, adresu, miejscowości, lokatora lub opisu anteny. Jeśli lista jest pusta, usuń tekst wyszukiwania, wyłącz część filtrów i użyj **Odśwież**. Studio pamięta ustawienia katalogu. Dostępność kanału może się zmienić przed połączeniem.
+- **Tylko bez limitu czasu** (**Alt+L**) pozostawia wpisy bez zgłoszonego ograniczenia czasu. Pomija odbiorniki, dla których brakuje informacji o limitach.
+- **Mniej użytkowników niż kanałów API** (**Alt+M**) wybiera odbiorniki z wolnym kanałem, na których łączna liczba użytkowników jest mniejsza od limitu połączeń z aplikacji. Do tej liczby wliczają się również osoby korzystające z przeglądarki. Jeśli na liście brakuje interesującego Cię odbiornika, wyłącz ten filtr.
+- **Tylko 20,25 kHz I/Q** (**Alt+2**) pozostawia odbiorniki z szerszym pasmem I/Q.
 
-Aby pominąć pasujące wpisy, zacznij wyszukiwanie od minusa. Na przykład wpisz `-proxy.kiwisdr.com`, gdy odbiorniki korzystające z tego samego serwera pośredniczącego nie odpowiadają. Pozostałe filtry nadal działają.
+**RX-TX — wszystkie kraje** to drugi wykaz. Po pobraniu listy możesz wybrać jeden kraj. Widok wszystkich krajów obejmuje też wpisy bez lokalizacji. Oznaczenie `status=private` może wynikać z wyłączenia publikacji w oficjalnym katalogu. O dostępie do kanału decyduje operator.
+
+W polu **Szukaj** wpisz część nazwy, adresu, miejscowości, lokatora lub opisu anteny. Minus na początku wyklucza pasujące wpisy. Pozostałe filtry nadal działają. Przy pustej liście wyczyść wyszukiwanie, wyłącz część filtrów i wybierz **Odśwież**. Studio pamięta ustawienia katalogu.
+
+**Dostępność kanału** może się zmienić od czasu aktualizacji katalogu. Na liście lub w Ulubionych naciśnij **Shift+F10** na wybranym Kiwi i wybierz **Sprawdź stan**. Studio odpyta odbiornik bez zajmowania kanału audio. Strzałkami przeczytasz liczbę użytkowników, limit API i informację o limicie czasu. **Esc** wraca do listy.
 
 ### 3.3. Kolumny i sortowanie listy KiwiSDR
 
@@ -141,7 +150,7 @@ Na obsługiwanych tunerach TEF668x przy odbiorze AM dostępne są szerokości 3,
 
 Zacznij od **F3** i **F4**. PS to krótka nazwa nadana przez stację, PI jest kodem programu, a RT to RadioText, np. tytuł utworu. Jeśli odczyty zmieniają się za szybko, naciśnij **F6** i użyj przycisku **Kopiuj RDS**.
 
-W polu **Nadajnik** można odczytać lokalizację, moc promieniowaną ERP, polaryzację, odległość i azymut. Odległość i kierunek liczone są od zdalnego odbiornika. Kilka nadajników może używać tej samej częstotliwości i kodu PI.
+Pole **Nadajnik** podaje lokalizację, efektywną moc promieniowaną (ERP), polaryzację, odległość i azymut. Punktem odniesienia jest antena zdalnego odbiornika. Kilka nadajników może używać tej samej częstotliwości i kodu PI, więc potraktuj wynik jako wskazówkę.
 
 Aby porównać wyniki, otwórz **Narzędzia → Opcje → Zaawansowane**. W polu **Liczba dopasowań nadajnika dla PI** wybierz 1, 2, 3 lub wszystkie. Pierwszy wynik to główne dopasowanie serwera. **F9** przełącza jego automatyczny odczyt.
 
@@ -204,15 +213,78 @@ Wybierz emisję z listy **Tryb odbioru** lub użyj klawisza. **F5** odczytuje bi
 
 Z listy możesz też wybrać CW, wąskopasmową FM (NBFM) lub IQ. Cyfrowe radio DRM opisuje rozdział 6.
 
+**Stały gwizd w tle**. Naciśnij **Shift+T** lub wybierz **Narzędzia → Auto Notch (KiwiSDR)**. Filtr jest domyślnie wyłączony. Po włączeniu daj mu chwilę na rozpoznanie tonu. Ponowne naciśnięcie skrótu przywraca zwykły odsłuch.
+
+Auto Notch działa w zwykłej, szerokiej i wąskiej AM oraz w SAM, SAL, SAU, USB i LSB. Przy muzyce może osłabić także długie, równe dźwięki. Szerokopasmowy szum w AM możesz ograniczać oddzielnie przez **Shift+N**. Oba filtry zmieniają tylko odsłuch na komputerze.
+
+**Odbiór synchroniczny AM**. Otwórz **Narzędzia → Opcje**, przejdź klawiszami **Ctrl+Tab** na kartę **Zaawansowane** i znajdź grupę **Zaawansowane ustawienia KiwiSDR**. Przechodź między polami klawiszem **Tab**. W tej samej grupie znajdziesz pole **Lokalny Auto Notch (Shift+T)**. Zatwierdź zmiany przyciskiem **OK**.
+
+- **Szybkość PLL w SAM** określa, jak szybko odbiornik śledzi nośną stacji. Domyślnie wybrana jest pozycja **Średnia**. Przy słabym, stabilnym sygnale wybierz **DX**. Gdy po przestrojeniu trzeba długo czekać na synchronizację, wypróbuj ustawienie **Szybka**. W odbiorniku użyj **W**, aby ponowić synchronizację.
+- W polu **Tłumienie wstęgi w SAM** wskaż, którą wstęgę chcesz osłabić. Jeśli zakłócenia dochodzą od strony niższych częstotliwości, wybierz **Dolna (LSB)**, a od strony wyższych **Górna (USB)**. Aby wrócić do odbioru obu wstęg, wybierz **Wyłączone**.
+- **Kompensacja zaników** ogranicza zmiany poziomu przy wahaniach sygnału. **Blokada składowej stałej (DC)** usuwa stałe przesunięcie sygnału po demodulacji.
+
+Domyślnie tłumienie wstęgi, kompensacja zaników i blokada DC są wyłączone. Demodulator działa w KiwiSDR. Jego ustawienia wpływają także na dźwięk zapisywany przez **R**.
+
 ### 5.3. Wzmocnienie, kompresja i deemfaza
 
-**Minus** obniża próg AGC o 1 dB, a **znak równości** podnosi go o 1 dB. W IQ i lokalnym DRM na liście **Wzmocnienie I/Q** możesz wybrać stałe wzmocnienie 0–120 dB. Te same klawisze zmieniają wtedy wybraną wartość. **Home** na liście przywraca automatykę. W polu dolnej granicy filtra możesz wpisać minus na początku liczby.
+**Automatyczna regulacja wzmocnienia (AGC)** ogranicza różnicę głośności między słabymi i silnymi sygnałami. Próg określa poziom, od którego zaczyna działać regulacja.
+
+- **Minus** obniża próg o 1 dB, **znak równości** podnosi go o 1 dB. W polu dolnej granicy filtra minus na początku liczby zachowuje zwykłe znaczenie.
+- W polu **Próg AGC (dB)** klawisz **Page Up** obniża próg o 6 dB, a **Page Down** podnosi go o 6 dB. Strzałki zmieniają próg o 1 dB. Zakres wynosi od −130 do 0 dB.
+
+W **Narzędzia → Opcje → Zaawansowane** przejdź do grupy **Zaawansowane ustawienia KiwiSDR**. Na początek pozostaw domyślne wartości AGC.
+
+- **Podtrzymanie AGC (Hang)** opóźnia wzrost wzmocnienia po ustaniu silnego sygnału. Może ograniczyć nagłe narastanie szumu między słowami. Domyślnie jest wyłączone.
+- **Nachylenie AGC** określa, w jakim stopniu wzrost poziomu sygnału powyżej progu zwiększa głośność. Zakres wynosi od 0 do 10, domyślnie 6.
+- **Czas powrotu AGC** określa, jak szybko po osłabnięciu sygnału wraca wzmocnienie. Krótszy czas przyspiesza powrót cichych fragmentów, dłuższy ogranicza wahania poziomu. Wpisz liczbę od 20 do 5000 bez jednostki. Domyślna wartość to 1000 ms.
+
+Naciśnij **OK**, aby zastosować zmiany. Przycisk **Przywróć domyślne KiwiSDR** przywraca wartości początkowe w całej grupie. **Esc** zamyka opcje bez zapisywania zmian.
+
+**Stałe wzmocnienie I/Q**. W trybie IQ, lokalnym DRM i HD Radio na liście **Wzmocnienie I/Q** możesz wybrać stałe wzmocnienie od 0 do 120 dB. Wtedy AGC pozostaje wyłączone, a **Minus** i **znak równości** zmieniają wzmocnienie po 1 dB. **Home** na liście przywraca automatykę.
 
 **C** przełącza kompresję przesyłanego dźwięku mono. W stereo i I/Q odbiornik przesyła pełne próbki.
 
 **Ukośnik** obok kropki przełącza **Deemfazę Kiwi** na Twoim kanale. W AM, SAM, SAL, SAU, SSB oraz CW możesz ją wyłączyć lub wybrać 75 albo 50 mikrosekund. W NBFM dostępne są wyłączenie, tłumienie niskich tonów i zachowanie niskich tonów (+LF). Studio pamięta ustawienia NBFM osobno.
 
-Deemfaza działa na serwerze i wpływa też na nagranie mono. W IQ, DRM, SAS i QAM jest niedostępna. Sprawdź ustawienie przez **F6** lub zaznacz **Deemfaza Kiwi** w automatycznych zapowiedziach.
+Deemfaza działa na serwerze i wpływa też na nagranie mono. W IQ, DRM, HD Radio, SAS i QAM jest niedostępna. Sprawdź ustawienie przez **F6** lub zaznacz **Deemfaza Kiwi** w automatycznych zapowiedziach.
+
+### 5.4. HD Radio na AM
+
+**Obsługa HD Radio jest na bardzo wczesnym etapie.** To wersja koncepcyjna. Przy słabszym sygnale możesz odczytać nazwę stacji, choć dźwięk się nie pojawi. Chętnie poznamy Twoją [opinię o odbiorze i obsłudze HD Radio](https://github.com/Patrykfa/FMDX-Studio/issues).
+
+**Pierwszy odsłuch**. Wpisz przez **Ctrl+L** częstotliwość stacji AM w kHz, zatwierdź przez **Enter** i naciśnij **Shift+H**. Pozostaw tę częstotliwość w polu strojenia. Studio samo przesuwa pasmo odbioru. Na znalezienie sygnału i uruchomienie dźwięku daj dekoderowi kilkanaście sekund. W czasie poszukiwania lub po utracie synchronizacji słychać ciszę. **A** w odbiorniku przywraca analogowy odbiór AM.
+
+**Który sygnał wybiera Studio**. W emisji całkowicie cyfrowej (MA3) dekoder zaczyna od środka kanału. W emisji hybrydowej (MA1) sygnał cyfrowy znajduje się po obu stronach nośnej AM. Studio może odtworzyć podstawowy dźwięk z jednej wstęgi w kanale I/Q 12 kHz. Wymaga to kilku sekund ciągłego sygnału dobrej jakości. Odbiornik wykorzystuje jeden kanał KiwiSDR.
+
+**Wybór programu**. Naciśnij **X**, aby otworzyć **Usługi i dane HD Radio**. Wybierz program strzałkami albo przez **Ctrl+1** do **Ctrl+8**. Dostępne są pozycje z odebranym dźwiękiem. **F4** odczytuje dane programu, w tym wykonawcę i tytuł, jeżeli stacja je wysyła. **Esc** zamyka okno.
+
+- **Warstwa dźwięku**. Z listy programów przejdź raz klawiszem **Tab**. Domyślnie działa warstwa podstawowa. Na Kiwi z I/Q 20,25 kHz opcja **Ulepszona, gdy dostępna** pozwala odebrać dodatkową warstwę tego samego programu. Jeśli jest niedostępna, nadal słychać warstwę podstawową. Oznaczenie HD2 dotyczy osobnego programu.
+- **Wybór sygnału HD**. Z listy programów przejdź dwa razy klawiszem **Tab**. Strzałkami wybierz **MA1, górna wstęga**, **MA1, dolna wstęga** albo **MA3, środek**. W ten sposób pozostaniesz na wybranym sygnale również przy zanikach. Lista pomija strojenia poza zakresem Kiwi. **Home** przywraca tryb **Automatyczny**. Zmiana częstotliwości stacji lub wyjście z HD również przywraca automatykę.
+
+Przy wykrytym sygnale automat zwykle sprawdza wstęgę do 14 sekund. Przy stabilnej synchronizacji symboli bez nazwy lub podczas zapisu I/Q może ją sprawdzać do 25 sekund.
+
+**Dane stacji**. W odbiorniku i w oknie usług znajdziesz trzy pola. Skróty PS, PI i RT ułatwiają odnalezienie odpowiedników pól znanych z RDS.
+
+- **Stacja (PS)** zawiera nazwę z danych identyfikacyjnych SIS. Po utracie sygnału ostatnia nazwa może pozostać przez 10 sekund z oznaczeniem ostatniego odczytu. Przestrojenie ją kasuje.
+- **FCC ID (PI)** podaje numer obiektu FCC Facility ID. Gdy dekoder nie potwierdzi kodu kraju US, pole ma etykietę **SIS ID (PI)**.
+- **Audycja (RT)** łączy dostępne informacje o wykonawcy i tytule, adres strony oraz komunikaty nadawcy.
+
+W panelu odbiornika **F7** przełącza oznajmianie stacji, a **F8** audycji. Odczyt PI wybierzesz w ustawieniach oznajmiania.
+
+**Ocena odbioru**. Naciśnij **F5**, aby usłyszeć bieżące wyniki, lub **F6**, aby otworzyć raport. Oba skróty działają też w oknie usług. Na liście mierników używaj strzałek w górę i w dół.
+
+- Jeśli pojawiła się nazwa, ale nadal panuje cisza, sprawdź stan synchronizacji **P1**. Jest to kanał z danymi potrzebnymi do odtworzenia podstawowego dźwięku. W jednej wstędze MA1 dociera tylko połowa zakodowanych bitów P1, więc dekoder ma mniejszy zapas na korekcję błędów.
+- Przy przerwach w dźwięku sprawdź **HDC CRC-8** i **HDC PCM**. Pierwszy miernik rozróżnia pakiety poprawne, uszkodzone i brakujące. Drugi pokazuje, z ilu ramek udało się odtworzyć dźwięk.
+- Aby porównać wstęgi, odczytaj **SNR P1** i **MER**. Wyższe wartości w dB oznaczają lepszy stosunek sygnału do szumu i lepszą jakość modulacji. **EVM** to względny błąd wektora, a **BER** to oszacowanie udziału błędnych bitów przed korekcją. Dla obu korzystniejsza jest mniejsza wartość. L i U oznaczają dolną i górną wstęgę.
+- **Kiwi RF** to poziom podany przez odbiornik w dBm dla bieżącego strojenia. **I/Q RMS** i **I/Q Peak** mierzą sygnał po wzmocnieniu, w dBFS. Przy porównywaniu anten zachowaj te same nastawy wzmocnienia.
+- **PCI P1**, **SIS CRC-12** i **RS P1** pokazują liczbę poprawnych bloków w stosunku do sprawdzonych. **RS P1 (B)** zlicza naprawione bajty.
+- **Rdzeń HDC**, **Ulepszenie HDC** i **HDC razem** pokazują przepływność odebranego dźwięku po sprawdzeniu CRC, bez nagłówków. Pomiar obejmuje do 64 ramek, czyli około 3 sekund. Straty obniżają wynik. Ulepszenie można zmierzyć również podczas słuchania samego rdzenia.
+
+W polu **Kodowanie i dane programu** odczytasz bieżącą warstwę, typ bloku i informacje o kodeku. SBR odtwarza górę pasma, a PS w opisie kodeka oznacza Parametric Stereo. Dwa kanały wyjściowe mogą zawierać ten sam sygnał mono.
+
+**Nagrywanie**. W odbiorniku **R** rozpoczyna i kończy zapis zdekodowanego dźwięku do WAV. **Shift+R** w odbiorniku lub w oknie usług zapisuje niezależnie sygnał I/Q, także przed synchronizacją. Naciśnij ponownie **Shift+R**, aby zakończyć zapis.
+
+Po automatycznej zmianie wstęgi Studio otwiera kolejny plik I/Q. W nazwie znajdziesz rzeczywistą częstotliwość środka pasma Kiwi, która może się różnić od częstotliwości stacji. Kanał lewy zawiera I, prawy Q. Ręczna zmiana stacji lub trybu kończy zapis I/Q.
 
 ## 6. Cyfrowe radio DRM
 
@@ -263,9 +335,9 @@ Zacznij od ustawień fabrycznych. Do porównań nagraj sygnał przez **Shift+R**
 Podczas odsłuchu naciśnij **R**, aby zacząć nagrywać. Kolejne **R** kończy zapis. Nagrania trafiają domyślnie do folderu **Muzyka**. Inny folder wskaż w **Narzędzia → Opcje → Nagrywanie → Wybierz folder**.
 
 - **FM-DX** zapisuje odebrany strumień MP3 lub WAV. Nazwa pliku zawiera częstotliwość w MHz oraz datę i godzinę rozpoczęcia w UTC. Zmiana stacji w czasie nagrywania pozostaje w tym samym pliku.
-- **KiwiSDR** zapisuje WAV. W obu trybach DRM klawisz R nagrywa dźwięk programu. W trybie IQ plik zawiera próbki I w lewym i Q w prawym kanale. Zmiana rodzaju strumienia kończy bieżący plik.
+- **KiwiSDR** zapisuje WAV. W obu trybach DRM i w HD Radio klawisz **R** nagrywa dźwięk programu. W trybie IQ plik zawiera próbki I w lewym i Q w prawym kanale. Zmiana rodzaju strumienia kończy bieżący plik.
 
-Lokalne wyciszenie, głośność i filtry odszumiające zmieniają odsłuch. Nagranie zachowuje dźwięk sprzed tych zmian. Aby wyciszyć głośniki i nadal nagrywać, użyj **M**. Zatrzymanie odbioru lub zamknięcie odbiornika zakończy nagranie.
+Wyciszenie, głośność, Auto Notch i lokalne filtry odszumiające zmieniają odsłuch. Nagranie zachowuje dźwięk sprzed tych zmian. Aby wyciszyć głośniki i nadal nagrywać, użyj **M**. Zatrzymanie odbioru lub zamknięcie odbiornika zakończy nagranie.
 
 ### 7.3. Nagranie sygnału I/Q podczas odbioru DRM
 
@@ -297,7 +369,7 @@ Do następnego suwaka przejdź klawiszem **Tab**. Strzałki zmieniają wartość
 
 ### 7.6. Odszumianie AM w KiwiSDR
 
-Podczas odbioru mowy w AM naciśnij **Shift+N**. Jeśli znikają końcówki słów albo głos brzmi metalicznie, otwórz **Narzędzia → Opcje → Odszumianie AM** i zmniejsz tłumienie. Wybierz **Parametr filtra** i przejdź klawiszem Tab do suwaka. Zmieniaj po jednym ustawieniu. Filtr działa także w trybach synchronicznych.
+Jeśli w tle słyszysz ciągły gwizd, użyj **Shift+T** zgodnie z rozdziałem 5.2. Jeżeli mowę zagłusza szum, naciśnij **Shift+N**. Jeśli znikają końcówki słów albo głos brzmi metalicznie, otwórz **Narzędzia → Opcje → Odszumianie AM** i zmniejsz tłumienie. Wybierz **Parametr filtra** i przejdź klawiszem Tab do suwaka. Zmieniaj po jednym ustawieniu. Filtr działa także w trybach synchronicznych.
 
 Na początek pozostaw metodę SPP-MMSE, wygładzanie czasowe 1D, okno 32 ms i tłumienie 12 dB. **Odsłuch różnicy** pozwala ocenić, ile mowy usuwa filtr. Do ręcznego pomiaru wybierz fragment z samym szumem i użyj **Pobierz profil szumu (2 s)**. Po ponownym połączeniu, zmianie długości okna lub liczby kanałów pobierz profil ponownie.
 
@@ -315,9 +387,12 @@ Gdy KiwiSDR jest zajęty lub upłynął limit słuchania, odczytaj przyczynę w 
 
 Gdy pojawi się **Poczekalnia KiwiSDR**, naciśnij **Enter** na przycisku **Dołącz do kolejki**. Klawiszem **Tab** możesz przejść do pola **Stan kolejki** i sprawdzić swoje miejsce. Gdy serwer przydzieli kanał, odbiór rozpocznie się automatycznie. Przycisk **Opuść kolejkę** pozwala zostać w poczekalni. **Esc** zamyka ją i wraca do listy serwerów.
 
-Filtr **Tylko bez limitu czasu** dotyczy długości odsłuchu. Warto zaznaczyć też **Tylko wolne odbiorniki** i **Tylko z dostępem przez API**. Serwer może sprawdzić liczbę kanałów dla aplikacji już po rozpoczęciu odsłuchu i odesłać `too_busy`. Gdy kilka adresów w domenie `proxy.kiwisdr.com` nie odpowiada, spróbuj odbiornika spoza tej domeny.
+**Co oznaczają komunikaty KiwiSDR**
 
-Studio samodzielnie rozpoznaje część bram Kiwi z inną ścieżką audio. Dla Radiorubki wpisz w **Ctrl+U** adres `https://sdr.radiorubka.org`. Strojenie i wybór trybu działają jak na pozostałych odbiornikach. Dostępność dekodera DRM na serwerze zależy od operatora.
+- **Brak limitu czasu** dotyczy długości odsłuchu. Serwer może mieć osobne limity liczby użytkowników i połączeń z aplikacji.
+- **too_busy** na początku zwykle oznacza, że serwer nie mógł przydzielić kanału. Po około 10 sekundach może też przerwać trwający odbiór z powodu limitu aplikacji. Przeglądarka może wtedy działać. Z liczby podanej w komunikacie nie da się ustalić liczby wolnych miejsc.
+- **Otwarto WebSocket SND** bez dalszych danych oznacza, że serwer przyjął połączenie, lecz nie przesłał odpowiedzi. Wróć do katalogu i wybierz **Shift+F10 → Sprawdź stan**. Jeśli przyczyna pozostaje niejasna, wybierz inny odbiornik.
+- **12002** z dopiskiem `/status` oznacza przekroczenie czasu oczekiwania na stan odbiornika. Na tym etapie Studio jeszcze nie zajmuje kanału audio. Zachowaj adres i port z katalogu. Studio samodzielnie sprawdza obsługiwane przekierowania i alternatywne bramy publiczne. Przy zapisanym haśle pozostaje przy podanym adresie.
 
 ### 8.2. Słychać FM-DX, ale nie można stroić
 
@@ -329,7 +404,9 @@ Gdy częstotliwość zmienia się sama, sprawdź liczbę użytkowników. Inna os
 
 Naciśnij **F6** i sprawdź stan połączenia. Odczytaj pole **Głośność**, przy wyciszeniu użyj **M**. Jeśli odtwarzanie jest zatrzymane, wznów je przez **Ctrl+P**. Przez **Alt+D** sprawdź wyjście dźwięku. Gdy słyszysz sam szum lub ciszę po regulacji filtra, wyłącz **Odsłuch różnicy**.
 
-Jeśli dźwięk przerywa, wypróbuj **F12**. W FM-DX przywróć automatyczny wybór strumienia. W DRM naciśnij **X**, sprawdź usługę i mierniki z rozdziału 6. Jeśli nie działa lokalny dekoder, rozpakuj ponownie cały ZIP. W folderze `drm` powinny być `KiwiDrm.exe`, `FdkDrm.exe` i `libfdk-aac-2.dll` z tego samego wydania.
+Jeśli dźwięk przerywa, wypróbuj **F12**. W FM-DX przywróć automatyczny wybór strumienia. W DRM naciśnij **X**, sprawdź usługę i mierniki z rozdziału 6. W HD Radio sprawdź synchronizację P1 i liczniki HDC zgodnie z rozdziałem 5.4. Wybierz inną wstęgę lub wróć do zwykłej AM przez **A**.
+
+Jeśli lokalny dekoder nie uruchamia się, rozpakuj ponownie cały ZIP. W folderze `drm` powinny być `KiwiDrm.exe`, `FdkDrm.exe` i `libfdk-aac-2.dll`, a w folderze `hd` plik `KiwiHd.exe`. Korzystaj z plików z jednego wydania.
 
 ### 8.4. Brak zapowiedzi lub pola w kolejności Tab
 
@@ -351,13 +428,15 @@ Brakujące pole przywrócisz w menu **Widok** dla właściwego odbiornika. Jeśl
 ### 9.2. Odczyt i pomoc
 
 - **F1** otwiera pomoc. W jej tekście **1–9** wybiera rozdział, **Ctrl+Home** wraca do początku, **Esc** zamyka okno.
-- **F3** odczytuje częstotliwość, **F4** dane stacji lub usługę DRM, **F5** parametry odbioru. **F6** otwiera raport.
+- **F3** odczytuje częstotliwość, **F4** dane stacji, programu HD lub usługi DRM, **F5** parametry odbioru. **F6** otwiera raport.
 - **F2** przełącza zapowiedzi częstotliwości, **F7** nazwy PS, **F8** tekstu RT, **F9** nadajnika.
 
 ### 9.3. Skróty zależne od odbiornika
 
+- **Shift+H** włącza HD Radio w Kiwi. **X** otwiera programy i mierniki, **Ctrl+1** do **Ctrl+8** wybierają program, **F4** czyta dane, **A** wraca do AM. **F5** odczytuje jakość, **F6** otwiera raport, **Shift+R** nagrywa I/Q.
 - **FM-DX**. Klawisz **A** zmienia antenę, **S** przełącza mono i automatykę, **Q** zmienia iMS, **W** zmienia EQ. **N** lub **Shift+N** przełącza lokalne odszumianie. **Ctrl+B** otwiera logowanie. **Ctrl+I** zapisuje wpis w dzienniku.
-- **KiwiSDR**. Klawisz **A** wybiera AM i jej szerokość, **S** włącza SAM, **L** i **U** wybierają LSB lub USB. **P** zwęża filtr, **Shift+P** go poszerza. **Z** zmienia odstęp 9 lub 10 kHz w trybie Auto. **Shift+N** przełącza odszumianie AM.
+- **KiwiSDR**. Klawisz **A** wybiera AM i jej szerokość, **S** włącza SAM, **Shift+S** przełącza warianty, **W** ponawia synchronizację PLL. **L** i **U** wybierają LSB lub USB. **P** zwęża filtr, **Shift+P** go poszerza. **Z** zmienia odstęp 9 lub 10 kHz w trybie Auto.
+- **Filtry KiwiSDR**. **Shift+T** przełącza Auto Notch, **Shift+N** odszumianie AM. **Ukośnik** zmienia deemfazę. W polu **Próg AGC (dB)** klawisze **Page Up** i **Page Down** zmieniają próg o 6 dB, a strzałki o 1 dB.
 - **DRM na KiwiSDR**. Klawisz **D** uruchamia dekoder serwera, **Shift+D** lokalny, **X** otwiera usługi, **Ctrl+1** do **Ctrl+4** wybierają usługę, **Shift+R** nagrywa sygnał I/Q.
 
 ## Autorzy
